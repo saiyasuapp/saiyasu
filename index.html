@@ -127,51 +127,92 @@
       gap: 6px;
     }
 
-    /* 容量選択ボタン */
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+    /* ① 商品検索エリア */
+    .product-search-box {
       margin-bottom: 18px;
     }
 
-    .size-btn {
-      background: var(--beige-50);
-      border: 2px solid var(--beige-200);
+    .search-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input-row input[type="text"] {
+      flex: 1;
+    }
+
+    .btn-search {
+      background-color: var(--accent-taupe);
+      color: #ffffff;
+      border: none;
       border-radius: var(--radius-md);
-      padding: 12px 4px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--gray-700);
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      text-align: center;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-search:hover {
+      background-color: var(--accent-taupe-dark);
+    }
+
+    .btn-clear {
+      background-color: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-clear:hover {
+      background-color: var(--beige-100);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .quick-tags-label {
+      font-size: 11px;
+      color: var(--gray-500);
+      font-weight: 600;
+    }
+
+    .quick-chip {
+      background-color: var(--beige-50);
+      color: var(--gray-700);
+      border: 1px solid var(--beige-200);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.15s;
     }
 
-    .size-btn span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--gray-500);
-    }
-
-    .size-btn.active {
-      background: var(--beige-100);
+    .quick-chip:hover,
+    .quick-chip.active {
+      background-color: var(--beige-100);
       border-color: var(--accent-taupe);
       color: var(--accent-taupe-dark);
     }
 
-    .size-btn.active span {
-      color: var(--accent-taupe-dark);
-    }
-
-    /* 現在地・距離検索エリア */
+    /* ② 現在地・距離検索エリア */
     .location-panel {
       background: var(--beige-50);
       border: 1px solid var(--beige-200);
       border-radius: var(--radius-md);
       padding: 12px;
-      margin-bottom: 12px;
     }
 
     .location-actions {
@@ -253,33 +294,6 @@
       border-color: var(--accent-taupe);
     }
 
-    .auto-best-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--beige-50);
-      border: 1px solid var(--beige-200);
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      margin-top: 8px;
-    }
-
-    .auto-best-bar label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gray-700);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent-taupe);
-    }
-
     /* 最安値ランキング */
     .ranking-title {
       font-size: 18px;
@@ -288,7 +302,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       color: var(--gray-900);
+    }
+
+    .category-badge {
+      display: inline-block;
+      background-color: var(--beige-100);
+      color: var(--accent-taupe-dark);
+      border: 1px solid var(--beige-300);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
     }
 
     .ranking-list {
@@ -578,12 +605,20 @@
   <main>
     <!-- 検索・条件選択 -->
     <section class="card">
-      <div class="section-label">① ごみ袋の容量を選ぶ</div>
-      <div class="size-grid" id="sizeButtons">
-        <button class="size-btn" data-size="10">10L<span>小サイズ</span></button>
-        <button class="size-btn" data-size="20">20L<span>中サイズ</span></button>
-        <button class="size-btn" data-size="30">30L<span>標準</span></button>
-        <button class="size-btn active" data-size="45">45L<span>家庭用定番</span></button>
+      <div class="section-label">① 登録された商品を検索する</div>
+      <div class="product-search-box">
+        <div class="search-input-row">
+          <input
+            type="text"
+            id="productSearchInput"
+            list="registeredProductsList"
+            placeholder="商品名・カテゴリー・JANコードを入力"
+          />
+          <button type="button" class="btn-search" onclick="executeProductSearch()">検索</button>
+          <button type="button" class="btn-clear" onclick="clearProductSearch()">クリア</button>
+        </div>
+        <datalist id="registeredProductsList"></datalist>
+        <div class="quick-tags" id="quickCategoryTags"></div>
       </div>
 
       <div class="section-label">② 現在地からの距離で小売店を検索</div>
@@ -608,20 +643,12 @@
           <option value="20">現在地から 20km 以内</option>
         </select>
       </div>
-
-      <div class="auto-best-bar">
-        <label>
-          <input type="checkbox" id="autoSortCheck" checked />
-          1枚あたりの最安値を自動表示する
-        </label>
-        <span id="resultCount" style="font-size: 13px; color: var(--gray-500); font-weight: 700;"></span>
-      </div>
     </section>
 
     <!-- 最安値ランキング TOP3 -->
     <section style="margin-bottom: 22px;">
       <div class="ranking-title">
-        <span>最安値ランキング（<span id="currentSizeLabel">45L</span>）</span>
+        <span>最安値ランキング <span class="category-badge" id="targetCategoryLabel">未検索</span></span>
         <span style="font-size: 12px; color: var(--gray-500); font-weight: 600;">1枚単価順</span>
       </div>
       <div class="ranking-list" id="rankingContainer"></div>
@@ -667,6 +694,15 @@
       </p>
       <form id="pricePostForm">
         <div class="form-group">
+          <label>商品名（必須）</label>
+          <input type="text" id="postProductName" required placeholder="例：名古屋市指定 可燃ごみ袋 45L（10枚入）" />
+        </div>
+        <div class="form-group">
+          <label>カテゴリー（必須）</label>
+          <input type="text" id="postCategory" list="categorySuggestions" required placeholder="例：可燃ごみ袋 45L" />
+          <datalist id="categorySuggestions"></datalist>
+        </div>
+        <div class="form-group">
           <label>店舗名（必須）</label>
           <input type="text" id="postStoreName" required placeholder="例：〇〇スーパー 緑店" />
         </div>
@@ -676,32 +712,23 @@
         </div>
         <div class="filter-row">
           <div class="form-group">
-            <label>容量（必須）</label>
-            <select id="postSize">
-              <option value="10">10リットル</option>
-              <option value="20">20リットル</option>
-              <option value="30">30リットル</option>
-              <option value="45" selected>45リットル</option>
-            </select>
+            <label>1袋の枚数・入数（必須）</label>
+            <input type="number" id="postSheets" value="10" min="1" max="500" required />
           </div>
-          <div class="form-group">
-            <label>1袋の枚数（必須）</label>
-            <input type="number" id="postSheets" value="10" min="1" max="100" required />
-          </div>
-        </div>
-        <div class="filter-row">
           <div class="form-group">
             <label>販売価格（税抜・円）（必須）</label>
             <input type="number" id="postPriceExTax" placeholder="例：248" required />
           </div>
+        </div>
+        <div class="filter-row">
           <div class="form-group">
             <label>JANコード（任意）</label>
             <input type="text" id="postJan" placeholder="4901234567890" />
           </div>
-        </div>
-        <div class="form-group">
-          <label>特売・セール情報（任意）</label>
-          <input type="text" id="postSaleNote" placeholder="例：火曜特売・ポイント5倍" />
+          <div class="form-group">
+            <label>特売・セール情報（任意）</label>
+            <input type="text" id="postSaleNote" placeholder="例：火曜特売・ポイント5倍" />
+          </div>
         </div>
         <button type="submit" class="btn-submit">この内容で投稿する</button>
         <button type="button" class="btn-cancel" onclick="closeModal()">キャンセル</button>
@@ -710,13 +737,13 @@
   </div>
 
   <script>
-    // サンプルデータ（緯度・経度付き）
+    // サンプルデータ（カテゴリー・緯度・経度付き）
     const priceRecords = [
       {
         id: 1,
+        category: "可燃ごみ袋 45L",
         productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
         jan: "4901111000451",
-        size: 45,
         sheets: 10,
         priceExTax: 228,
         storeName: "ドラッグストア マツモト（サンプル店）",
@@ -730,9 +757,9 @@
       },
       {
         id: 2,
+        category: "可燃ごみ袋 45L",
         productName: "名古屋市指定 可燃ごみ袋 45L（20枚入・大容量）",
         jan: "4901111000452",
-        size: 45,
         sheets: 20,
         priceExTax: 468,
         storeName: "ホームセンター カインズ系（サンプル店）",
@@ -746,9 +773,9 @@
       },
       {
         id: 3,
+        category: "可燃ごみ袋 45L",
         productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
         jan: "4901111000451",
-        size: 45,
         sheets: 10,
         priceExTax: 248,
         storeName: "スーパー ヤマナカ系（サンプル店）",
@@ -762,9 +789,9 @@
       },
       {
         id: 4,
+        category: "可燃ごみ袋 45L",
         productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
         jan: "4901111000451",
-        size: 45,
         sheets: 10,
         priceExTax: 258,
         storeName: "ディスカウント ドンキ系（サンプル店）",
@@ -778,9 +805,9 @@
       },
       {
         id: 5,
+        category: "可燃ごみ袋 30L",
         productName: "名古屋市指定 可燃ごみ袋 30L（10枚入）",
         jan: "4901111000301",
-        size: 30,
         sheets: 10,
         priceExTax: 178,
         storeName: "ドラッグストア スギ薬局系（サンプル店）",
@@ -794,9 +821,9 @@
       },
       {
         id: 6,
+        category: "可燃ごみ袋 30L",
         productName: "名古屋市指定 可燃ごみ袋 30L（10枚入）",
         jan: "4901111000301",
-        size: 30,
         sheets: 10,
         priceExTax: 198,
         storeName: "スーパー フィール系（サンプル店）",
@@ -810,9 +837,9 @@
       },
       {
         id: 7,
+        category: "可燃ごみ袋 20L",
         productName: "名古屋市指定 可燃ごみ袋 20L（10枚入）",
         jan: "4901111000201",
-        size: 20,
         sheets: 10,
         priceExTax: 128,
         storeName: "ドラッグストア V・drug系（サンプル店）",
@@ -826,9 +853,9 @@
       },
       {
         id: 8,
+        category: "可燃ごみ袋 10L",
         productName: "名古屋市指定 可燃ごみ袋 10L（10枚入）",
         jan: "4901111000101",
-        size: 10,
         sheets: 10,
         priceExTax: 78,
         storeName: "スーパー バロー系（サンプル店）",
@@ -842,10 +869,67 @@
       }
     ];
 
-    let selectedSize = 45;
+    let currentSearchQuery = "";
     let userCoords = null; // { lat, lng, label }
 
-    // 2点間の直線距離（km）を計算（ヒュベニ・ハーバーサイン公式）
+    // 登録商品・カテゴリー候補の更新
+    function refreshProductSuggestions() {
+      const datalist = document.getElementById("registeredProductsList");
+      const catSuggestions = document.getElementById("categorySuggestions");
+      const quickTags = document.getElementById("quickCategoryTags");
+
+      const uniqueCategories = [...new Set(priceRecords.map(r => r.category).filter(Boolean))];
+      const uniqueNames = [...new Set(priceRecords.map(r => r.productName).filter(Boolean))];
+
+      datalist.innerHTML = [...uniqueCategories, ...uniqueNames]
+        .map(val => `<option value="${val}"></option>`)
+        .join("");
+
+      catSuggestions.innerHTML = uniqueCategories
+        .map(cat => `<option value="${cat}"></option>`)
+        .join("");
+
+      quickTags.innerHTML = `<span class="quick-tags-label">登録カテゴリー：</span>` +
+        uniqueCategories.map(cat => {
+          const isActive = currentSearchQuery === cat;
+          return `<button type="button" class="quick-chip ${isActive ? "active" : ""}" onclick="selectQuickCategory('${cat.replace(/'/g, "\'")}')">${cat}</button>`;
+        }).join("");
+    }
+
+    function selectQuickCategory(categoryName) {
+      const input = document.getElementById("productSearchInput");
+      input.value = categoryName;
+      executeProductSearch();
+    }
+
+    function executeProductSearch() {
+      currentSearchQuery = document.getElementById("productSearchInput").value.trim();
+      refreshProductSuggestions();
+      renderAll();
+    }
+
+    function clearProductSearch() {
+      document.getElementById("productSearchInput").value = "";
+      currentSearchQuery = "";
+      refreshProductSuggestions();
+      renderAll();
+    }
+
+    // 入力欄のリアルタイム反映 & Enterキー対応
+    document.getElementById("productSearchInput").addEventListener("input", function() {
+      currentSearchQuery = this.value.trim();
+      refreshProductSuggestions();
+      renderAll();
+    });
+
+    document.getElementById("productSearchInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        executeProductSearch();
+      }
+    });
+
+    // 2点間の直線距離（km）を計算
     function calcDistanceKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -882,7 +966,7 @@
           renderAll();
           if (typeof onSuccessCallback === "function") onSuccessCallback();
         },
-        (err) => {
+        () => {
           statusEl.textContent = "位置情報の取得が許可されませんでした。ブラウザの設定を確認するか「名古屋駅周辺を仮設定」をご利用ください。";
           document.getElementById("distanceSelect").value = "all";
           renderAll();
@@ -905,17 +989,6 @@
       renderAll();
     }
 
-    // 容量ボタンイベント
-    document.querySelectorAll(".size-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedSize = Number(btn.dataset.size);
-        document.getElementById("currentSizeLabel").textContent = `${selectedSize}L`;
-        renderAll();
-      });
-    });
-
     // 距離プルダウン変更時の処理
     document.getElementById("distanceSelect").addEventListener("change", function() {
       if (this.value !== "all" && !userCoords) {
@@ -925,10 +998,8 @@
       }
     });
 
-    document.getElementById("autoSortCheck").addEventListener("change", renderAll);
-
     ["currentPriceInput", "monthlySheetsInput"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateSimulation);
+      document.getElementById(id).addEventListener("input", () => updateSimulation());
     });
 
     function calcPerSheet(item) {
@@ -941,36 +1012,54 @@
 
     function getFilteredData() {
       const maxDistance = document.getElementById("distanceSelect").value;
-      const autoSort = document.getElementById("autoSortCheck").checked;
+      const queryLower = currentSearchQuery.toLowerCase();
 
-      let filtered = priceRecords
-        .filter(item => item.size === selectedSize)
-        .map(item => {
-          const distanceKm = (userCoords && item.lat && item.lng)
-            ? calcDistanceKm(userCoords.lat, userCoords.lng, item.lat, item.lng)
-            : null;
-          return { ...item, distanceKm };
-        });
+      // まず距離フィルタを適用
+      let items = priceRecords.map(item => {
+        const distanceKm = (userCoords && item.lat && item.lng)
+          ? calcDistanceKm(userCoords.lat, userCoords.lng, item.lat, item.lng)
+          : null;
+        return { ...item, distanceKm };
+      });
 
       if (maxDistance !== "all" && userCoords) {
         const limit = Number(maxDistance);
-        filtered = filtered.filter(item => item.distanceKm !== null && item.distanceKm <= limit);
+        items = items.filter(item => item.distanceKm !== null && item.distanceKm <= limit);
       }
 
-      if (autoSort) {
-        filtered.sort((a, b) => calcPerSheet(a) - calcPerSheet(b));
-      } else if (userCoords) {
-        filtered.sort((a, b) => (a.distanceKm ?? 999) - (b.distanceKm ?? 999));
+      // 検索語がある場合、一致する商品・カテゴリーを抽出し、対象カテゴリー全体をランキング対象にする
+      let targetCategoryName = "未検索";
+      if (queryLower) {
+        const directMatches = items.filter(item => {
+          const target = `${item.productName} ${item.category} ${item.jan || ""}`.toLowerCase();
+          return target.includes(queryLower);
+        });
+
+        const matchedCategories = [...new Set(directMatches.map(m => m.category))];
+        if (matchedCategories.length === 1) {
+          targetCategoryName = matchedCategories[0];
+          // 対象カテゴリーに属する登録商品をすべてランキング対象にする
+          items = items.filter(item => item.category === targetCategoryName);
+        } else if (matchedCategories.length > 1) {
+          targetCategoryName = matchedCategories.join(" / ");
+          items = directMatches;
+        } else {
+          targetCategoryName = `「${currentSearchQuery}」`;
+          items = [];
+        }
       }
 
-      return filtered;
+      // 1枚単価の安い順にソート
+      items.sort((a, b) => calcPerSheet(a) - calcPerSheet(b));
+
+      return { items, targetCategoryName };
     }
 
     function renderAll() {
-      const items = getFilteredData();
-      document.getElementById("resultCount").textContent = `${items.length}件ヒット`;
+      const { items, targetCategoryName } = getFilteredData();
+      document.getElementById("targetCategoryLabel").textContent = targetCategoryName;
 
-      renderRanking(items);
+      renderRanking(items, targetCategoryName);
       renderComparisonList(items);
       updateSimulation(items);
     }
@@ -980,15 +1069,21 @@
       return `<span class="distance-tag">現在地から約 ${distanceKm.toFixed(1)} km</span>`;
     }
 
-    function renderRanking(items) {
+    function renderRanking(items, targetCategoryName) {
       const container = document.getElementById("rankingContainer");
-      if (items.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500);">指定された距離・条件に一致する価格情報がまだありません。<br>距離範囲を広げるか、下のボタンから価格を投稿できます。</div>`;
+
+      // 未検索時
+      if (!currentSearchQuery) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500); font-size:14px;">①の検索欄で登録された商品を検索すると、<br>対象カテゴリーの最安値ランキングが表示されます。</div>`;
         return;
       }
 
-      // ランキングは常に1枚単価の安い順トップ3
-      const top3 = [...items].sort((a, b) => calcPerSheet(a) - calcPerSheet(b)).slice(0, 3);
+      if (items.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500); font-size:14px;">「${currentSearchQuery}」に一致する登録商品が指定エリア内に見つかりませんでした。<br>別のキーワードで検索するか、下のボタンから価格を投稿できます。</div>`;
+        return;
+      }
+
+      const top3 = items.slice(0, 3);
 
       container.innerHTML = top3.map((item, idx) => {
         const rank = idx + 1;
@@ -1015,7 +1110,7 @@
               </div>
             </div>
             <div class="product-detail-line">
-              <span>${item.productName}（${item.sheets}枚）</span>
+              <span>[${item.category}] ${item.productName}（${item.sheets}枚）</span>
               <span>確認日時: ${item.confirmedAt}</span>
             </div>
           </div>
@@ -1045,7 +1140,7 @@
                 </div>
                 <div class="store-meta">${item.address}（営業: ${item.hours}）</div>
                 <div style="font-size:12px; color:var(--gray-700); margin-top:4px;">
-                  商品: ${item.productName} / JAN: ${item.jan || "未登録"}
+                  カテゴリー: ${item.category} / 商品: ${item.productName} / JAN: ${item.jan || "未登録"}
                 </div>
               </div>
               <div class="price-box">
@@ -1063,7 +1158,7 @@
     }
 
     function updateSimulation(filteredItems) {
-      const items = Array.isArray(filteredItems) ? filteredItems : getFilteredData();
+      const items = Array.isArray(filteredItems) ? filteredItems : getFilteredData().items;
       const current10Price = Number(document.getElementById("currentPriceInput").value) || 0;
       const monthlySheets = Number(document.getElementById("monthlySheetsInput").value) || 0;
 
@@ -1073,7 +1168,7 @@
         return;
       }
 
-      const bestItem = [...items].sort((a, b) => calcPerSheet(a) - calcPerSheet(b))[0];
+      const bestItem = items[0];
       const currentPerSheet = current10Price / 10;
       const bestPerSheet = calcPerSheet(bestItem);
 
@@ -1100,21 +1195,21 @@
 
     document.getElementById("pricePostForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const size = Number(document.getElementById("postSize").value);
+      const productName = document.getElementById("postProductName").value.trim();
+      const category = document.getElementById("postCategory").value.trim();
       const sheets = Number(document.getElementById("postSheets").value);
       const priceExTax = Number(document.getElementById("postPriceExTax").value);
       const now = new Date();
       const timestamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
 
-      // 現在地が取得済みなら現在地付近の座標を仮付与
       const postLat = userCoords ? userCoords.lat : 35.1709;
       const postLng = userCoords ? userCoords.lng : 136.8815;
 
       priceRecords.unshift({
         id: Date.now(),
-        productName: `名古屋市指定 可燃ごみ袋 ${size}L（${sheets}枚入）`,
+        category: category,
+        productName: productName,
         jan: document.getElementById("postJan").value.trim() || "未入力",
-        size: size,
         sheets: sheets,
         priceExTax: priceExTax,
         storeName: document.getElementById("postStoreName").value.trim(),
@@ -1127,20 +1222,19 @@
         isOld: false
       });
 
-      // 投稿した容量タブに自動切り替え
-      selectedSize = size;
-      document.querySelectorAll(".size-btn").forEach(b => {
-        b.classList.toggle("active", Number(b.dataset.size) === size);
-      });
-      document.getElementById("currentSizeLabel").textContent = `${size}L`;
+      // 投稿したカテゴリーを検索状態にして最安値ランキングへ即反映
+      document.getElementById("productSearchInput").value = category;
+      currentSearchQuery = category;
+      refreshProductSuggestions();
 
       closeModal();
       this.reset();
       renderAll();
-      alert("価格情報を投稿しました！（サンプル一覧に反映されました）");
+      alert("価格情報を投稿しました！（対象カテゴリーのランキングに反映されました）");
     });
 
     // 初回描画
+    refreshProductSuggestions();
     renderAll();
   </script>
 </body>
