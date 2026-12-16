@@ -6,23 +6,25 @@
   <title>サイヤス｜名古屋市指定ごみ袋の最安値比較</title>
   <style>
     :root {
-      --bg-ivory: #faf9f5;
+      --bg-beige: #f6f4ef;
       --surface-white: #ffffff;
-      --gray-50: #f8fafc;
-      --gray-100: #f1f5f9;
-      --gray-200: #e2e8f0;
-      --gray-500: #64748b;
-      --gray-700: #334155;
-      --gray-900: #0f172a;
-      --accent-orange: #f97316;
-      --accent-orange-dark: #ea580c;
-      --accent-orange-light: #fff7ed;
-      --badge-sale: #ef4444;
-      --badge-old: #94a3b8;
+      --beige-50: #faf8f5;
+      --beige-100: #efeae1;
+      --beige-200: #e2dad0;
+      --beige-300: #cfc4b6;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-900: #1f2937;
+      --accent-taupe: #6e6254;
+      --accent-taupe-dark: #4f463c;
+      --badge-sale: #8a7968;
+      --badge-old: #9ca3af;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(31, 41, 55, 0.05);
+      --shadow-md: 0 6px 16px rgba(31, 41, 55, 0.08);
     }
 
     * {
@@ -33,7 +35,7 @@
 
     body {
       font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
-      background-color: var(--bg-ivory);
+      background-color: var(--bg-beige);
       color: var(--gray-900);
       line-height: 1.6;
       padding-bottom: 90px;
@@ -42,7 +44,7 @@
     /* ヘッダー */
     header {
       background-color: var(--surface-white);
-      border-bottom: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--beige-200);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -64,7 +66,7 @@
     }
 
     .logo-badge {
-      background: var(--accent-orange);
+      background: var(--accent-taupe);
       color: #fff;
       font-weight: 800;
       font-size: 13px;
@@ -86,7 +88,7 @@
     }
 
     .btn-post-header {
-      background-color: var(--accent-orange);
+      background-color: var(--accent-taupe);
       color: #fff;
       border: none;
       border-radius: 999px;
@@ -99,14 +101,14 @@
     }
 
     .btn-post-header:hover {
-      background-color: var(--accent-orange-dark);
+      background-color: var(--accent-taupe-dark);
     }
 
     /* サンプルデータ注意バナー */
     .sample-notice {
-      background-color: #fef3c7;
-      border-bottom: 1px solid #fde68a;
-      color: #92400e;
+      background-color: var(--beige-100);
+      border-bottom: 1px solid var(--beige-200);
+      color: var(--gray-700);
       font-size: 12px;
       text-align: center;
       padding: 8px 12px;
@@ -119,14 +121,14 @@
       padding: 16px;
     }
 
-    /* 検索・絞り込みパネル */
+    /* カード共通 */
     .card {
       background: var(--surface-white);
       border-radius: var(--radius-lg);
       padding: 18px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--beige-200);
     }
 
     .section-label {
@@ -144,12 +146,12 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .size-btn {
-      background: var(--gray-50);
-      border: 2px solid var(--gray-200);
+      background: var(--beige-50);
+      border: 2px solid var(--beige-200);
       border-radius: var(--radius-md);
       padding: 12px 4px;
       font-size: 16px;
@@ -168,16 +170,75 @@
     }
 
     .size-btn.active {
-      background: var(--accent-orange-light);
-      border-color: var(--accent-orange);
-      color: var(--accent-orange-dark);
+      background: var(--beige-100);
+      border-color: var(--accent-taupe);
+      color: var(--accent-taupe-dark);
     }
 
     .size-btn.active span {
-      color: var(--accent-orange-dark);
+      color: var(--accent-taupe-dark);
     }
 
-    /* 地域・カテゴリ入力 */
+    /* 現在地・距離検索エリア */
+    .location-panel {
+      background: var(--beige-50);
+      border: 1px solid var(--beige-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .location-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn-location {
+      flex: 1;
+      min-width: 180px;
+      background-color: var(--surface-white);
+      color: var(--gray-900);
+      border: 1.5px solid var(--accent-taupe);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-location:hover {
+      background-color: var(--beige-100);
+    }
+
+    .btn-location.acquired {
+      background-color: var(--accent-taupe);
+      color: #ffffff;
+    }
+
+    .btn-demo-loc {
+      background-color: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-demo-loc:hover {
+      background-color: var(--beige-100);
+    }
+
+    .location-status {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+    }
+
     .filter-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -194,18 +255,24 @@
     select, input[type="text"], input[type="number"] {
       width: 100%;
       padding: 12px;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--beige-200);
       border-radius: var(--radius-md);
       font-size: 15px;
       background-color: var(--surface-white);
       color: var(--gray-900);
     }
 
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent-taupe);
+    }
+
     .auto-best-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--gray-50);
+      background: var(--beige-50);
+      border: 1px solid var(--beige-200);
       padding: 10px 14px;
       border-radius: var(--radius-md);
       margin-top: 8px;
@@ -224,7 +291,7 @@
     input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: var(--accent-orange);
+      accent-color: var(--accent-taupe);
     }
 
     /* 最安値ランキング */
@@ -235,6 +302,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      color: var(--gray-900);
     }
 
     .ranking-list {
@@ -247,14 +315,14 @@
       background: var(--surface-white);
       border-radius: var(--radius-lg);
       padding: 16px;
-      border: 2px solid var(--gray-200);
+      border: 2px solid var(--beige-200);
       position: relative;
       box-shadow: var(--shadow-sm);
     }
 
     .rank-card.rank-1 {
-      border-color: var(--accent-orange);
-      background: linear-gradient(to bottom right, #fffaf5, #ffffff);
+      border-color: var(--accent-taupe);
+      background: linear-gradient(to bottom right, #faf7f2, #ffffff);
       box-shadow: var(--shadow-md);
     }
 
@@ -270,18 +338,29 @@
     }
 
     .rank-1 .rank-badge {
-      background: var(--accent-orange);
+      background: var(--accent-taupe);
       color: #fff;
     }
 
     .rank-2 .rank-badge {
-      background: #e2e8f0;
-      color: #334155;
+      background: var(--beige-200);
+      color: var(--gray-900);
     }
 
     .rank-3 .rank-badge {
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+
+    .distance-tag {
+      background: var(--beige-100);
+      color: var(--accent-taupe-dark);
+      border: 1px solid var(--beige-300);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
     }
 
     .sale-tag {
@@ -331,7 +410,7 @@
     .price-main {
       font-size: 24px;
       font-weight: 900;
-      color: var(--accent-orange-dark);
+      color: var(--accent-taupe-dark);
       line-height: 1.1;
     }
 
@@ -344,7 +423,8 @@
     .price-unit {
       font-size: 13px;
       font-weight: 700;
-      background: var(--gray-100);
+      background: var(--beige-100);
+      color: var(--gray-900);
       padding: 2px 8px;
       border-radius: 6px;
       display: inline-block;
@@ -354,7 +434,7 @@
     .product-detail-line {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed var(--gray-200);
+      border-top: 1px dashed var(--beige-200);
       font-size: 13px;
       color: var(--gray-700);
       display: flex;
@@ -365,7 +445,8 @@
 
     /* 節約シミュレーション */
     .sim-box {
-      background: var(--gray-50);
+      background: var(--beige-50);
+      border: 1px solid var(--beige-200);
       border-radius: var(--radius-md);
       padding: 14px;
       margin-top: 10px;
@@ -379,17 +460,18 @@
     .sim-result {
       font-size: 15px;
       font-weight: 700;
+      color: var(--gray-900);
     }
 
     .sim-result strong {
       font-size: 22px;
-      color: var(--accent-orange-dark);
+      color: var(--accent-taupe-dark);
     }
 
     /* 店舗別比較テーブル（スマホ最適化） */
     .compare-item {
       padding: 14px 0;
-      border-bottom: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--beige-200);
     }
 
     .compare-item:last-child {
@@ -404,16 +486,21 @@
       transform: translateX(-50%);
       width: calc(100% - 32px);
       max-width: 420px;
-      background: var(--accent-orange);
+      background: var(--accent-taupe);
       color: #fff;
       border: none;
       border-radius: 999px;
       padding: 15px;
       font-size: 16px;
       font-weight: 800;
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      box-shadow: 0 8px 20px rgba(79, 70, 60, 0.28);
       cursor: pointer;
       z-index: 60;
+      transition: background 0.2s;
+    }
+
+    .floating-post:hover {
+      background: var(--accent-taupe-dark);
     }
 
     /* モーダル（価格投稿フォーム） */
@@ -421,7 +508,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(31, 41, 55, 0.55);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -434,6 +521,7 @@
 
     .modal-content {
       background: var(--surface-white);
+      border: 1px solid var(--beige-200);
       border-radius: var(--radius-lg);
       max-width: 480px;
       width: 100%;
@@ -456,7 +544,7 @@
 
     .btn-submit {
       width: 100%;
-      background: var(--accent-orange);
+      background: var(--accent-taupe);
       color: #fff;
       border: none;
       border-radius: var(--radius-md);
@@ -465,13 +553,18 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-taupe-dark);
     }
 
     .btn-cancel {
       width: 100%;
       background: var(--gray-100);
       color: var(--gray-700);
-      border: none;
+      border: 1px solid var(--gray-200);
       border-radius: var(--radius-md);
       padding: 12px;
       font-size: 14px;
@@ -511,39 +604,28 @@
         <button class="size-btn active" data-size="45">45L<span>家庭用定番</span></button>
       </div>
 
-      <div class="section-label">② 地域・お店の種類で絞り込む</div>
-      <div class="filter-row">
-        <select id="wardSelect">
-          <option value="all">名古屋市 全16区</option>
-          <option value="千種区">千種区</option>
-          <option value="東区">東区</option>
-          <option value="北区">北区</option>
-          <option value="西区">西区</option>
-          <option value="中村区">中村区</option>
-          <option value="中区">中区</option>
-          <option value="昭和区">昭和区</option>
-          <option value="瑞穂区">瑞穂区</option>
-          <option value="熱田区">熱田区</option>
-          <option value="中川区">中川区</option>
-          <option value="港区">港区</option>
-          <option value="南区">南区</option>
-          <option value="守山区">守山区</option>
-          <option value="緑区">緑区</option>
-          <option value="名東区">名東区</option>
-          <option value="天白区">天白区</option>
-        </select>
-
-        <select id="categorySelect">
-          <option value="all">すべての店舗カテゴリ</option>
-          <option value="スーパーマーケット">スーパーマーケット</option>
-          <option value="ドラッグストア">ドラッグストア</option>
-          <option value="ホームセンター">ホームセンター</option>
-          <option value="ディスカウントストア">ディスカウントストア</option>
-          <option value="その他小売店">その他小売店</option>
+      <div class="section-label">② 現在地からの距離で小売店を検索</div>
+      <div class="location-panel">
+        <div class="location-actions">
+          <button type="button" class="btn-location" id="getLocationBtn" onclick="requestUserLocation()">
+            📍 現在地を取得して距離検索
+          </button>
+          <button type="button" class="btn-demo-loc" onclick="setSampleLocation()">
+            名古屋駅周辺を仮設定
+          </button>
+        </div>
+        <div class="location-status" id="locationStatus">
+          現在地：未取得（「現在地を取得」を押すと各店舗までの距離を表示・絞り込みできます）
+        </div>
+        <select id="distanceSelect">
+          <option value="all">すべての距離（指定なし）</option>
+          <option value="1">現在地から 1km 以内</option>
+          <option value="3">現在地から 3km 以内</option>
+          <option value="5">現在地から 5km 以内</option>
+          <option value="10">現在地から 10km 以内</option>
+          <option value="20">現在地から 20km 以内</option>
         </select>
       </div>
-
-      <input type="text" id="keywordInput" placeholder="駅名・住所・店舗名で検索（例：緑区、金山、ドラッグ）" />
 
       <div class="auto-best-bar">
         <label>
@@ -557,7 +639,7 @@
     <!-- 最安値ランキング TOP3 -->
     <section style="margin-bottom: 22px;">
       <div class="ranking-title">
-        <span>🏆 最安値ランキング（<span id="currentSizeLabel">45L</span>）</span>
+        <span>最安値ランキング（<span id="currentSizeLabel">45L</span>）</span>
         <span style="font-size: 12px; color: var(--gray-500); font-weight: 600;">1枚単価順</span>
       </div>
       <div class="ranking-list" id="rankingContainer"></div>
@@ -565,17 +647,17 @@
 
     <!-- 節約シミュレーション -->
     <section class="card">
-      <div class="section-label">💰 わが家の節約シミュレーション</div>
+      <div class="section-label">わが家の節約シミュレーション</div>
       <p style="font-size: 13px; color: var(--gray-500); margin-bottom: 10px;">
         いつも買っている価格と、現在の地域最安値を比べて年間節約額を計算します。
       </p>
       <div class="filter-row">
         <div>
-          <label style="font-size: 12px; font-weight: 700;">いつもの購入価格（10枚換算・税抜円）</label>
+          <label style="font-size: 12px; font-weight: 700; color: var(--gray-700);">いつもの購入価格（10枚換算・税抜円）</label>
           <input type="number" id="currentPriceInput" value="298" min="50" max="2000" />
         </div>
         <div>
-          <label style="font-size: 12px; font-weight: 700;">1か月の使用枚数（枚）</label>
+          <label style="font-size: 12px; font-weight: 700; color: var(--gray-700);">1か月の使用枚数（枚）</label>
           <input type="number" id="monthlySheetsInput" value="20" min="1" max="300" />
         </div>
       </div>
@@ -587,17 +669,17 @@
 
     <!-- 店舗別価格比較一覧 -->
     <section class="card">
-      <div class="section-label">📋 店舗別価格比較一覧</div>
+      <div class="section-label">店舗別価格比較一覧</div>
       <div id="comparisonList"></div>
     </section>
   </main>
 
-  <button class="floating-post" onclick="openModal()">📝 お店の価格情報を投稿する</button>
+  <button class="floating-post" onclick="openModal()">お店の価格情報を投稿する</button>
 
   <!-- 価格情報投稿モーダル -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal-content">
-      <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">店頭価格を投稿する</h2>
+      <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px; color: var(--gray-900);">店頭価格を投稿する</h2>
       <p style="font-size: 12px; color: var(--gray-500); margin-bottom: 14px;">
         入力された情報は確認後、一覧に反映されます（このデモでは即座にリストへ追加されます）。
       </p>
@@ -606,42 +688,9 @@
           <label>店舗名（必須）</label>
           <input type="text" id="postStoreName" required placeholder="例：〇〇スーパー 緑店" />
         </div>
-        <div class="filter-row">
-          <div class="form-group">
-            <label>名古屋市 区名（必須）</label>
-            <select id="postWard" required>
-              <option value="千種区">千種区</option>
-              <option value="東区">東区</option>
-              <option value="北区">北区</option>
-              <option value="西区">西区</option>
-              <option value="中村区">中村区</option>
-              <option value="中区">中区</option>
-              <option value="昭和区">昭和区</option>
-              <option value="瑞穂区">瑞穂区</option>
-              <option value="熱田区">熱田区</option>
-              <option value="中川区">中川区</option>
-              <option value="港区">港区</option>
-              <option value="南区">南区</option>
-              <option value="守山区">守山区</option>
-              <option value="緑区" selected>緑区</option>
-              <option value="名東区">名東区</option>
-              <option value="天白区">天白区</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>店舗カテゴリ</label>
-            <select id="postCategory">
-              <option value="スーパーマーケット">スーパーマーケット</option>
-              <option value="ドラッグストア">ドラッグストア</option>
-              <option value="ホームセンター">ホームセンター</option>
-              <option value="ディスカウントストア">ディスカウントストア</option>
-              <option value="その他小売店">その他小売店</option>
-            </select>
-          </div>
-        </div>
         <div class="form-group">
-          <label>店舗住所</label>
-          <input type="text" id="postAddress" placeholder="例：名古屋市緑区鳴海町..." />
+          <label>店舗住所（必須）</label>
+          <input type="text" id="postAddress" required placeholder="例：名古屋市緑区鳴海町..." />
         </div>
         <div class="filter-row">
           <div class="form-group">
@@ -679,7 +728,7 @@
   </div>
 
   <script>
-    // サンプルデータ（6. データベース設計に準拠した構造）
+    // サンプルデータ（緯度・経度付き）
     const priceRecords = [
       {
         id: 1,
@@ -689,9 +738,9 @@
         sheets: 10,
         priceExTax: 228,
         storeName: "ドラッグストア マツモト（サンプル店）",
-        category: "ドラッグストア",
-        ward: "緑区",
         address: "名古屋市緑区鳴海町字向田1-1",
+        lat: 35.0785,
+        lng: 136.9505,
         hours: "9:00〜22:00",
         confirmedAt: "2026-12-15 14:20",
         saleNote: "アプリ会員限定チラシ特売",
@@ -705,9 +754,9 @@
         sheets: 20,
         priceExTax: 468,
         storeName: "ホームセンター カインズ系（サンプル店）",
-        category: "ホームセンター",
-        ward: "港区",
         address: "名古屋市港区当知2-100",
+        lat: 35.1078,
+        lng: 136.8615,
         hours: "9:00〜20:00",
         confirmedAt: "2026-12-14 11:05",
         saleNote: "お徳用20枚パック",
@@ -721,9 +770,9 @@
         sheets: 10,
         priceExTax: 248,
         storeName: "スーパー ヤマナカ系（サンプル店）",
-        category: "スーパーマーケット",
-        ward: "千種区",
         address: "名古屋市千種区覚王山通8-10",
+        lat: 35.1662,
+        lng: 136.9547,
         hours: "9:30〜21:50",
         confirmedAt: "2026-12-12 17:40",
         saleNote: "",
@@ -737,9 +786,9 @@
         sheets: 10,
         priceExTax: 258,
         storeName: "ディスカウント ドンキ系（サンプル店）",
-        category: "ディスカウントストア",
-        ward: "中区",
         address: "名古屋市中区栄3-15-1",
+        lat: 35.1668,
+        lng: 136.9068,
         hours: "24時間営業",
         confirmedAt: "2026-11-20 10:15",
         saleNote: "",
@@ -753,9 +802,9 @@
         sheets: 10,
         priceExTax: 178,
         storeName: "ドラッグストア スギ薬局系（サンプル店）",
-        category: "ドラッグストア",
-        ward: "名東区",
         address: "名古屋市名東区藤が丘120",
+        lat: 35.1822,
+        lng: 137.0215,
         hours: "9:00〜22:00",
         confirmedAt: "2026-12-15 16:00",
         saleNote: "15%OFFクーポン対象",
@@ -769,9 +818,9 @@
         sheets: 10,
         priceExTax: 198,
         storeName: "スーパー フィール系（サンプル店）",
-        category: "スーパーマーケット",
-        ward: "天白区",
         address: "名古屋市天白区植田3-50",
+        lat: 35.1285,
+        lng: 136.9852,
         hours: "10:00〜21:00",
         confirmedAt: "2026-12-13 13:10",
         saleNote: "",
@@ -785,9 +834,9 @@
         sheets: 10,
         priceExTax: 128,
         storeName: "ドラッグストア V・drug系（サンプル店）",
-        category: "ドラッグストア",
-        ward: "瑞穂区",
         address: "名古屋市瑞穂区新瑞橋1-5",
+        lat: 35.1178,
+        lng: 136.9355,
         hours: "9:00〜21:45",
         confirmedAt: "2026-12-15 09:30",
         saleNote: "ポイント3倍デー",
@@ -801,9 +850,9 @@
         sheets: 10,
         priceExTax: 78,
         storeName: "スーパー バロー系（サンプル店）",
-        category: "スーパーマーケット",
-        ward: "中川区",
         address: "名古屋市中川区高畑2-10",
+        lat: 35.1485,
+        lng: 136.8542,
         hours: "9:30〜21:00",
         confirmedAt: "2026-12-14 18:00",
         saleNote: "",
@@ -812,8 +861,69 @@
     ];
 
     let selectedSize = 45;
+    let userCoords = null; // { lat, lng, label }
 
-    // 初期化・イベント設定
+    // 2点間の直線距離（km）を計算（ヒュベニ・ハーバーサイン公式）
+    function calcDistanceKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    // ブラウザから現在地を取得
+    function requestUserLocation(onSuccessCallback) {
+      const statusEl = document.getElementById("locationStatus");
+      const btnEl = document.getElementById("getLocationBtn");
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = "お使いのブラウザは位置情報に対応していません。「名古屋駅周辺を仮設定」でお試しください。";
+        return;
+      }
+
+      statusEl.textContent = "現在地を取得しています...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            label: "現在地（GPS取得済み）"
+          };
+          btnEl.classList.add("acquired");
+          btnEl.textContent = "📍 現在地を取得済み";
+          statusEl.textContent = `基準地点：${userCoords.label}（緯度 ${userCoords.lat.toFixed(4)}, 経度 ${userCoords.lng.toFixed(4)}）`;
+          renderAll();
+          if (typeof onSuccessCallback === "function") onSuccessCallback();
+        },
+        (err) => {
+          statusEl.textContent = "位置情報の取得が許可されませんでした。ブラウザの設定を確認するか「名古屋駅周辺を仮設定」をご利用ください。";
+          document.getElementById("distanceSelect").value = "all";
+          renderAll();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    // デモ用：名古屋駅周辺を現在地として設定
+    function setSampleLocation() {
+      userCoords = {
+        lat: 35.1709,
+        lng: 136.8815,
+        label: "名古屋駅周辺（仮設定）"
+      };
+      const btnEl = document.getElementById("getLocationBtn");
+      btnEl.classList.add("acquired");
+      btnEl.textContent = "📍 名古屋駅周辺を設定中";
+      document.getElementById("locationStatus").textContent = `基準地点：${userCoords.label}`;
+      renderAll();
+    }
+
+    // 容量ボタンイベント
     document.querySelectorAll(".size-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
@@ -824,10 +934,16 @@
       });
     });
 
-    ["wardSelect", "categorySelect", "keywordInput", "autoSortCheck"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderAll);
-      document.getElementById(id).addEventListener("change", renderAll);
+    // 距離プルダウン変更時の処理
+    document.getElementById("distanceSelect").addEventListener("change", function() {
+      if (this.value !== "all" && !userCoords) {
+        requestUserLocation();
+      } else {
+        renderAll();
+      }
     });
+
+    document.getElementById("autoSortCheck").addEventListener("change", renderAll);
 
     ["currentPriceInput", "monthlySheetsInput"].forEach(id => {
       document.getElementById(id).addEventListener("input", updateSimulation);
@@ -842,24 +958,27 @@
     }
 
     function getFilteredData() {
-      const ward = document.getElementById("wardSelect").value;
-      const category = document.getElementById("categorySelect").value;
-      const keyword = document.getElementById("keywordInput").value.trim().toLowerCase();
+      const maxDistance = document.getElementById("distanceSelect").value;
       const autoSort = document.getElementById("autoSortCheck").checked;
 
-      let filtered = priceRecords.filter(item => {
-        if (item.size !== selectedSize) return false;
-        if (ward !== "all" && item.ward !== ward) return false;
-        if (category !== "all" && item.category !== category) return false;
-        if (keyword) {
-          const target = `${item.storeName} ${item.ward} ${item.address} ${item.productName}`.toLowerCase();
-          if (!target.includes(keyword)) return false;
-        }
-        return true;
-      });
+      let filtered = priceRecords
+        .filter(item => item.size === selectedSize)
+        .map(item => {
+          const distanceKm = (userCoords && item.lat && item.lng)
+            ? calcDistanceKm(userCoords.lat, userCoords.lng, item.lat, item.lng)
+            : null;
+          return { ...item, distanceKm };
+        });
+
+      if (maxDistance !== "all" && userCoords) {
+        const limit = Number(maxDistance);
+        filtered = filtered.filter(item => item.distanceKm !== null && item.distanceKm <= limit);
+      }
 
       if (autoSort) {
         filtered.sort((a, b) => calcPerSheet(a) - calcPerSheet(b));
+      } else if (userCoords) {
+        filtered.sort((a, b) => (a.distanceKm ?? 999) - (b.distanceKm ?? 999));
       }
 
       return filtered;
@@ -874,10 +993,15 @@
       updateSimulation(items);
     }
 
+    function renderDistanceBadge(distanceKm) {
+      if (distanceKm === null || distanceKm === undefined) return "";
+      return `<span class="distance-tag">現在地から約 ${distanceKm.toFixed(1)} km</span>`;
+    }
+
     function renderRanking(items) {
       const container = document.getElementById("rankingContainer");
       if (items.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500);">条件に一致する価格情報がまだ登録されていません。<br>下のボタンから最初の価格を投稿できます！</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--gray-500);">指定された距離・条件に一致する価格情報がまだありません。<br>距離範囲を広げるか、下のボタンから価格を投稿できます。</div>`;
         return;
       }
 
@@ -892,14 +1016,15 @@
         return `
           <div class="rank-card rank-${rank}">
             <div>
-              <span class="rank-badge">${rank === 1 ? "👑 最安値 1位" : `${rank}位`}</span>
+              <span class="rank-badge">${rank === 1 ? "最安値 1位" : `${rank}位`}</span>
+              ${renderDistanceBadge(item.distanceKm)}
               ${item.saleNote ? `<span class="sale-tag">${item.saleNote}</span>` : ""}
               ${item.isOld ? `<span class="old-tag">情報が古い可能性あり</span>` : ""}
             </div>
             <div class="store-header">
               <div>
                 <div class="store-name">${item.storeName}</div>
-                <div class="store-meta">【${item.ward}・${item.category}】${item.address}</div>
+                <div class="store-meta">${item.address}</div>
               </div>
               <div class="price-box">
                 <div class="price-main">${item.priceExTax}<small>円(税抜)</small></div>
@@ -908,8 +1033,8 @@
               </div>
             </div>
             <div class="product-detail-line">
-              <span>📦 ${item.productName}（${item.sheets}枚）</span>
-              <span>🕒 確認日時: ${item.confirmedAt}</span>
+              <span>${item.productName}（${item.sheets}枚）</span>
+              <span>確認日時: ${item.confirmedAt}</span>
             </div>
           </div>
         `;
@@ -931,11 +1056,12 @@
           <div class="compare-item">
             <div class="store-header">
               <div>
-                <div style="font-weight:800; font-size:16px;">
+                <div style="font-weight:800; font-size:16px; color:var(--gray-900);">
                   ${item.storeName}
+                  ${renderDistanceBadge(item.distanceKm)}
                   ${item.saleNote ? `<span class="sale-tag">${item.saleNote}</span>` : ""}
                 </div>
-                <div class="store-meta">${item.ward} / ${item.address}（営業: ${item.hours}）</div>
+                <div class="store-meta">${item.address}（営業: ${item.hours}）</div>
                 <div style="font-size:12px; color:var(--gray-700); margin-top:4px;">
                   商品: ${item.productName} / JAN: ${item.jan || "未登録"}
                 </div>
@@ -977,7 +1103,7 @@
         document.getElementById("simDetail").textContent = `最安値（${bestItem.storeName}：1枚${bestPerSheet.toFixed(1)}円）で購入した場合`;
       } else {
         document.getElementById("simOutput").innerHTML = `すでにお得な価格で購入されています！`;
-        document.getElementById("simDetail").textContent = `現在の地域最安値は1枚 ${bestPerSheet.toFixed(1)}円 です`;
+        document.getElementById("simDetail").textContent = `現在の対象エリア最安値は1枚 ${bestPerSheet.toFixed(1)}円 です`;
       }
     }
 
@@ -998,6 +1124,10 @@
       const now = new Date();
       const timestamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
 
+      // 現在地が取得済みなら現在地付近の座標を仮付与
+      const postLat = userCoords ? userCoords.lat : 35.1709;
+      const postLng = userCoords ? userCoords.lng : 136.8815;
+
       priceRecords.unshift({
         id: Date.now(),
         productName: `名古屋市指定 可燃ごみ袋 ${size}L（${sheets}枚入）`,
@@ -1006,9 +1136,9 @@
         sheets: sheets,
         priceExTax: priceExTax,
         storeName: document.getElementById("postStoreName").value.trim(),
-        category: document.getElementById("postCategory").value,
-        ward: document.getElementById("postWard").value,
-        address: document.getElementById("postAddress").value.trim() || "住所未登録",
+        address: document.getElementById("postAddress").value.trim(),
+        lat: postLat,
+        lng: postLng,
         hours: "店舗情報確認中",
         confirmedAt: timestamp,
         saleNote: document.getElementById("postSaleNote").value.trim(),
