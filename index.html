@@ -1,1108 +1,656 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head prefix="og: https://ogp.me/ns#">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- 1. 基本SEO -->
-  <title>一番安いがわかるサイト｜店頭価格・単価を店舗別に比較</title>
-  <meta name="description" content="商品名・カテゴリー・JANコードで登録商品の店頭価格（税抜・税込）と1枚・1個あたりの単価を店舗別に比較できる無料サイトです。現在地からの距離で近くの安い小売店を検索し、店頭価格の投稿もできます。">
+  <title>一番安いがわかるサイト｜店舗価格・単価比較</title>
+  <meta name="description" content="日用品や食品の店舗価格・1枚や1個あたりの単価を比較できるサイトです。商品名・カテゴリー・JANコード・店舗名・距離で探せます。">
   <link rel="canonical" href="https://saiyasuapp.github.io/saiyasu/">
-  <!-- サンプルデータ公開中に検索除外したい場合は noindex, follow に変更してください -->
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff">
 
-  <!-- 2. アイコン（ファイルを作成・アップロード後にコメントを外してください） -->
-  <!--
-  <link rel="icon" href="./favicon.ico" sizes="32x32">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  -->
-
-  <!-- 3. OGP（LINE / Facebook / Slack / Discord など） -->
-  <meta property="og:site_name" content="一番安いがわかるサイト">
+  <!-- OGP / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="一番安いがわかるサイト｜店頭価格・単価を店舗別に比較">
-  <meta property="og:description" content="商品名やJANコードで店頭価格と単価を店舗別に比較。現在地からの距離で近くの安い小売店がすぐ見つかります。">
   <meta property="og:url" content="https://saiyasuapp.github.io/saiyasu/">
+  <meta property="og:title" content="一番安いがわかるサイト｜店舗価格・単価比較">
+  <meta property="og:description" content="日用品や食品の店舗価格・1枚や1個あたりの単価を比較できるサイトです。商品名・カテゴリー・JANコード・店舗名・距離で探せます。">
+  <meta property="og:site_name" content="一番安いがわかるサイト">
   <meta property="og:locale" content="ja_JP">
-  <!-- ogp.png（1200x630px）を配置後にコメントを外してください -->
-  <!--
-  <meta property="og:image" content="https://saiyasuapp.github.io/saiyasu/ogp.png">
-  <meta property="og:image:alt" content="一番安いがわかるサイト｜店頭価格・単価比較のイメージ画像">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="一番安いがわかるサイト｜店舗価格・単価比較">
+  <meta name="twitter:description" content="店舗ごとの価格と単価をシンプルに比較できるサイトです。">
 
-  <!-- 4. 構造化データ（JSON-LD） -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "name": "一番安いがわかるサイト",
-          "url": "https://saiyasuapp.github.io/saiyasu/",
-          "description": "商品名・カテゴリー・JANコードから店頭価格や1枚・1個あたりの単価を店舗別に比較し、現在地からの距離で近くの安い小売店を探せるサイトです。",
-          "inLanguage": "ja"
-        },
-        {
-          "@type": "WebApplication",
-          "name": "一番安いがわかるサイト",
-          "url": "https://saiyasuapp.github.io/saiyasu/",
-          "description": "店頭価格と単価を店舗別に比較し、現在地から近くの安い小売店を検索できる無料Webアプリ。店頭価格情報の投稿にも対応しています。",
-          "applicationCategory": "ShoppingApplication",
-          "operatingSystem": "Web",
-          "inLanguage": "ja",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "JPY"
-          }
-        }
-      ]
+      "@type": "WebSite",
+      "name": "一番安いがわかるサイト",
+      "url": "https://saiyasuapp.github.io/saiyasu/",
+      "description": "日用品や食品の店舗価格・単価を比較できるサイトです。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://saiyasuapp.github.io/saiyasu/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     }
   </script>
 
   <style>
-    :root {
-      --bg-white: #ffffff;
-      --surface-white: #ffffff;
-      --gray-50: #f7f7f7;
-      --gray-100: #f0f0f0;
-      --gray-200: #e5e5e5;
-      --gray-300: #d4d4d4;
-      --gray-500: #666666;
-      --gray-700: #404040;
-      --gray-900: #1a1a1a;
-      --accent-gray: #404040;
-      --accent-gray-dark: #262626;
-      --badge-sale: #595959;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
-      background-color: var(--bg-white);
-      color: var(--gray-900);
-      line-height: 1.6;
-      padding-bottom: 90px;
-    }
-
-    /* ヘッダー */
-    header {
-      background-color: var(--surface-white);
-      border-bottom: 1px solid var(--gray-200);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 12px 16px;
-    }
-
-    .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--gray-900);
-      line-height: 1.3;
-    }
-
-    .btn-post-header {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--accent-gray);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: var(--shadow-sm);
-      transition: background 0.2s;
-    }
-
-    .btn-post-header:hover,
-    .btn-post-header:focus-visible {
-      background-color: var(--accent-gray-dark);
-      outline: none;
-    }
-
-    /* サンプルデータ注意バナー */
-    .sample-notice {
-      background-color: var(--gray-100);
-      border-bottom: 1px solid var(--gray-200);
-      color: var(--gray-700);
-      font-size: 12px;
-      text-align: center;
-      padding: 8px 12px;
-      font-weight: 600;
-    }
-
-    .sample-notice[hidden] {
-      display: none;
-    }
-
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* 検索エンジン・初見ユーザー向けの簡潔な説明文 */
-    .lead-text {
-      font-size: 13px;
-      color: var(--gray-500);
-      margin-bottom: 14px;
-      line-height: 1.6;
-    }
-
-    /* カード共通 */
-    .card {
-      background: var(--surface-white);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-    }
-
-    .section-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gray-700);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ① 商品検索エリア */
-    .product-search-box {
-      margin-bottom: 18px;
-    }
-
-    .search-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .search-input-row input[type="text"] {
-      flex: 1;
-    }
-
-    .btn-search {
-      background-color: var(--accent-gray);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 0 18px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .btn-search:hover {
-      background-color: var(--accent-gray-dark);
-    }
-
-    .btn-clear {
-      background-color: var(--gray-100);
-      color: var(--gray-700);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      padding: 0 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-clear:hover {
-      background-color: var(--gray-200);
-    }
-
-    /* ② 現在地・距離検索エリア */
-    .location-panel {
-      background: var(--gray-50);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .location-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .btn-location {
-      width: 100%;
-      background-color: var(--surface-white);
-      color: var(--gray-900);
-      border: 1.5px solid var(--accent-gray);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-location:hover {
-      background-color: var(--gray-100);
-    }
-
-    .btn-location.acquired {
-      background-color: var(--accent-gray);
-      color: #ffffff;
-    }
-
-    .location-status {
-      font-size: 12px;
-      color: var(--gray-500);
-      margin-bottom: 10px;
-    }
-
-    .location-status:empty {
-      display: none;
-    }
-
-    select, input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      font-size: 15px;
-      background-color: var(--surface-white);
-      color: var(--gray-900);
-    }
-
-    select:focus, input:focus {
-      outline: none;
-      border-color: var(--accent-gray);
-    }
-
-    .distance-tag {
-      background: var(--gray-100);
-      color: var(--accent-gray-dark);
-      border: 1px solid var(--gray-300);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-left: 6px;
-    }
-
-    .sale-tag {
-      background: var(--badge-sale);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-left: 6px;
-    }
-
-    .store-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .store-name {
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--gray-900);
-      line-height: 1.4;
-    }
-
-    .store-meta {
-      font-size: 12px;
-      color: var(--gray-500);
-      margin-top: 2px;
-    }
-
-    .store-detail {
-      font-size: 12px;
-      color: var(--gray-700);
-      margin-top: 4px;
-    }
-
-    .store-updated {
-      font-size: 11px;
-      color: var(--gray-500);
-      margin-top: 6px;
-    }
-
-    .price-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .price-main {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--gray-900);
-    }
-
-    .price-main small {
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: 2px;
-    }
-
-    .price-sub {
-      font-size: 11px;
-      color: var(--gray-500);
-    }
-
-    .price-unit {
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--gray-100);
-      color: var(--gray-900);
-      padding: 2px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    /* 店舗別比較一覧（スマホ最適化） */
-    .compare-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--gray-200);
-    }
-
-    .compare-item:last-child {
-      border-bottom: none;
-    }
-
-    .empty-msg {
-      font-size: 14px;
-      color: var(--gray-500);
-    }
-
-    .noscript-msg {
-      font-size: 14px;
-      color: var(--gray-700);
-      background: var(--gray-50);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    /* 下部固定投稿ボタン（submit.htmlへ遷移） */
-    .floating-post {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent-gray);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 15px;
-      font-size: 16px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-      z-index: 60;
-      transition: background 0.2s;
-    }
-
-    .floating-post:hover,
-    .floating-post:focus-visible {
-      background: var(--accent-gray-dark);
-      outline: none;
-    }
+    :root { --bg: #FFFFFF; --bg-subtle: #FAFAFA; --bg-muted: #F5F5F5; --border: #E5E5E5; --border-strong: #D4D4D4; --text: #171717; --text-secondary: #525252; --text-muted: #737373; --accent: #171717; --accent-hover: #262626; --accent-text: #FFFFFF; --radius: 10px; --radius-sm: 8px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; background-color: var(--bg-subtle); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .header { background-color: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .header-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { text-decoration: none; color: var(--text); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+    .header-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 14px; border-radius: var(--radius-sm); background-color: var(--accent); color: var(--accent-text); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease; }
+    .header-cta:hover { background-color: var(--accent-hover); }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    .search-card { background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+    .search-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .search-input-wrap { position: relative; display: flex; align-items: center; }
+    .search-input { width: 100%; min-height: 44px; padding: 10px 38px 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; color: var(--text); background-color: var(--bg); }
+    .search-input:focus { outline: none; border-color: var(--text); background-color: var(--bg-subtle); }
+    .clear-btn { position: absolute; right: 8px; width: 28px; height: 28px; border: none; border-radius: 50%; background-color: var(--bg-muted); color: var(--text-secondary); font-size: 15px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .clear-btn.is-visible { display: inline-flex; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--bg); color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 0.15s ease; }
+    .btn:hover:not(:disabled) { background-color: var(--bg-muted); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-dark { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .btn-dark:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .controls-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .controls-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .select-control { min-height: 38px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--bg); color: var(--text); font-size: 13px; font-family: inherit; }
+    .btn-compact { min-height: 38px; padding: 0 12px; font-size: 13px; }
+    .location-active-bar { margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm); background-color: var(--bg-muted); border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .location-active-bar.is-visible { display: flex; }
+    .text-link-btn { background: none; border: none; padding: 0; color: var(--text); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; font-family: inherit; }
+    .meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 2px 10px; font-size: 13px; color: var(--text-secondary); }
+    .meta-note { margin: 0 2px 12px; font-size: 12px; color: var(--text-muted); }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card { background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 12px 16px; align-items: start; }
+    .item-card.is-best { border-color: var(--text); }
+    .item-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background-color: var(--bg-muted); color: var(--text-secondary); }
+    .badge-dark { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .item-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .item-sub { margin: 0 0 6px; font-size: 13px; color: var(--text-secondary); }
+    .store-block { font-size: 13px; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+    .store-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 600; }
+    .store-meta { font-size: 12px; color: var(--text-muted); }
+    .map-link { font-size: 12px; color: var(--text-secondary); text-decoration: underline; }
+    .item-memo { margin-top: 8px; padding: 8px 10px; border-radius: var(--radius-sm); background-color: var(--bg-subtle); border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); }
+    .price-col { text-align: right; min-width: 136px; }
+    .unit-price { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; line-height: 1.25; }
+    .unit-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .total-price { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--text); }
+    .tax-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .checked-date { margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+    .empty-state { background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; }
+    .empty-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--text); }
+    .empty-desc { margin: 0 0 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+    .footer { max-width: 920px; margin: 0 auto; padding: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+    @media (max-width: 600px) { .brand { font-size: 15px; } .header-cta { padding: 7px 11px; font-size: 12px; } .search-row { grid-template-columns: 1fr; } .item-card { grid-template-columns: 1fr; } .price-col { text-align: left; min-width: 0; padding-top: 10px; border-top: 1px solid var(--border); } }
   </style>
 </head>
 <body>
-
-  <header>
+  <header class="header">
     <div class="header-inner">
-      <div class="logo-area">
-        <h1 class="logo-title">一番安いがわかるサイト</h1>
-      </div>
-      <a href="./submit.html" class="btn-post-header" id="headerPostLink">＋ 商品・価格を追加</a>
+      <a class="brand" href="./index.html">一番安いがわかるサイト</a>
+      <a id="headerAddBtn" class="header-cta" href="./submit.html">＋ 商品・価格を追加</a>
     </div>
   </header>
 
-  <div class="sample-notice" id="sampleNotice">
-    ※現在は開発版（MVP）のためサンプルデータを表示しています。実店舗の最新価格とは異なる場合があります。
-  </div>
-
-  <main>
-    <p class="lead-text">
-      商品名・カテゴリー・JANコードから、登録商品の店頭価格（税抜・税込）と1枚・1個あたりの単価を店舗別に比較できます。現在地からの距離を指定して、近くの安い小売店を探すことも可能です。
-    </p>
-
-    <!-- 検索・条件選択 -->
-    <section class="card" aria-labelledby="searchSectionHeading">
-      <h2 class="section-label" id="searchSectionHeading">① 登録された商品を検索する</h2>
-      <div class="product-search-box">
-        <div class="search-input-row">
+  <main class="container">
+    <section class="search-card" aria-label="検索・絞り込み">
+      <form id="searchForm" class="search-row" role="search">
+        <div class="search-input-wrap">
           <input
-            type="text"
-            id="productSearchInput"
-            list="registeredProductsList"
-            aria-label="商品名・カテゴリー・JANコードで検索"
-            placeholder="商品名・カテゴリー・JANコードを入力"
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="商品名・カテゴリー・JANコード・店舗名・住所で検索"
+            autocomplete="off"
           >
-          <button type="button" class="btn-search" id="searchBtn">検索</button>
-          <button type="button" class="btn-clear" id="clearBtn">クリア</button>
+          <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="検索条件をクリア">×</button>
         </div>
-        <datalist id="registeredProductsList"></datalist>
+        <button class="btn btn-dark" type="submit">検索</button>
+      </form>
+
+      <div class="controls-row">
+        <div class="controls-group">
+          <button id="locateBtn" class="btn btn-compact" type="button">現在地から探す</button>
+          <select id="distanceSelect" class="select-control" aria-label="距離で絞り込み" style="display: none;">
+            <option value="">距離：指定なし</option>
+            <option value="1">1km以内</option>
+            <option value="3">3km以内</option>
+            <option value="5">5km以内</option>
+            <option value="10">10km以内</option>
+          </select>
+        </div>
+        <div class="controls-group">
+          <select id="sortSelect" class="select-control" aria-label="並び替え">
+            <option value="unit">並び替え：単価が安い順</option>
+            <option value="price">並び替え：価格が安い順</option>
+            <option value="date">並び替え：確認日が新しい順</option>
+            <option value="distance" id="sortDistanceOption" disabled>並び替え：距離が近い順</option>
+          </select>
+        </div>
       </div>
 
-      <h2 class="section-label">② 現在地からの距離で小売店を検索</h2>
-      <div class="location-panel">
-        <div class="location-actions">
-          <button type="button" class="btn-location" id="getLocationBtn">
-            📍 現在地を取得して距離検索
-          </button>
-        </div>
-        <div class="location-status" id="locationStatus" aria-live="polite"></div>
-        <select id="distanceSelect" aria-label="現在地からの距離で絞り込み">
-          <option value="all">すべての距離（指定なし）</option>
-          <option value="1">現在地から 1km 以内</option>
-          <option value="3">現在地から 3km 以内</option>
-          <option value="5">現在地から 5km 以内</option>
-          <option value="10">現在地から 10km 以内</option>
-          <option value="20">現在地から 20km 以内</option>
-        </select>
+      <div id="locationActiveBar" class="location-active-bar">
+        <span id="locationActiveText">現在地を取得済み</span>
+        <button id="clearLocationBtn" class="text-link-btn" type="button">位置情報を解除</button>
       </div>
     </section>
 
-    <!-- 店舗別価格比較一覧 -->
-    <section class="card" aria-labelledby="comparisonListHeading">
-      <h2 class="section-label" id="comparisonListHeading">店舗別価格比較一覧</h2>
-      <div id="comparisonList"></div>
-      <noscript>
-        <p class="noscript-msg">
-          価格の検索および店舗別比較一覧を表示するには、ブラウザのJavaScriptを有効にしてください。
-        </p>
-      </noscript>
-    </section>
+    <div id="locationError" class="meta-note" style="display: none;"></div>
+
+    <div class="meta-bar">
+      <span id="resultCount">読み込み中…</span>
+      <span id="taxLegend">※税抜表記の価格は税込参考（10%目安）で比較</span>
+    </div>
+    <p id="missingCoordsNote" class="meta-note" style="display: none;"></p>
+
+    <div id="comparisonList" class="list" aria-live="polite"></div>
   </main>
 
-  <a href="./submit.html" class="floating-post" id="floatingPostLink">お店の価格情報を投稿する</a>
+  <footer class="footer">
+    表示価格は確認日時点の投稿・承認済みデータに基づいています。店頭の最新価格と異なる場合があります。
+  </footer>
 
   <script>
-    (function () {
-      "use strict";
+    const PRICES_JSON_URL = "./prices.json";
 
-      /**
-       * 連携設定
-       * - 非公開スプレッドシートへの書き込み用 GAS_EXEC_URL は、セキュリティ分離のため
-       *   専用投稿ページ（submit.html）側のみに設定します。
-       * - このトップページは、GASメニュー「サイト管理 → 承認済みJSONを表示（prices.json用）」で
-       *   書き出した prices.json のみを読み込むため、未承認データやシート本体は一切公開されません。
-       */
-      const APP_CONFIG = {
-        submitPageUrl: "./submit.html",
-        pricesJsonUrl: "./prices.json",
-        // prices.json が空（[]）または読み込みできないときにサンプルデータを表示するか
-        showSampleWhenEmpty: true,
-        // 最終確認日から何日経過したら「経過しています」と表示するか
-        oldDataThresholdDays: 30
+    const state = {
+      allItems: [],
+      loaded: false,
+      loadError: "",
+      query: "",
+      userCoords: null, // { lat, lng }
+      maxDistanceKm: null,
+      sortBy: "unit"
+    };
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const locateBtn = document.getElementById("locateBtn");
+    const distanceSelect = document.getElementById("distanceSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const sortDistanceOption = document.getElementById("sortDistanceOption");
+    const locationActiveBar = document.getElementById("locationActiveBar");
+    const locationActiveText = document.getElementById("locationActiveText");
+    const clearLocationBtn = document.getElementById("clearLocationBtn");
+    const locationError = document.getElementById("locationError");
+    const resultCount = document.getElementById("resultCount");
+    const missingCoordsNote = document.getElementById("missingCoordsNote");
+    const comparisonList = document.getElementById("comparisonList");
+    const headerAddBtn = document.getElementById("headerAddBtn");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toHalfWidthDigits(str) {
+      return String(str || "").replace(/[０-９]/g, (ch) =>
+        String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+      );
+    }
+
+    function normalizeSearchText(str) {
+      return toHalfWidthDigits(String(str || ""))
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function parseCoord(val, min, max) {
+      if (val === null || val === undefined) return NaN;
+      const s = String(val).trim();
+      if (s === "") return NaN;
+      const n = Number(s);
+      if (!Number.isFinite(n) || n < min || n > max) return NaN;
+      return n;
+    }
+
+    function parseUnitFromCapacity(capacity) {
+      const s = toHalfWidthDigits(String(capacity || "").trim()).replace(/．/g, ".");
+      if (!s) return null;
+
+      const multiCount = s.match(/(\d+(?:\.\d+)?)\s*(枚|本|個|ロール|袋|パック|缶|箱|包)\s*[×xX*]\s*(\d+)/);
+      if (multiCount) {
+        const qty = Number(multiCount[1]) * Number(multiCount[3]);
+        if (qty > 0) return { qty, unit: multiCount[2] };
+      }
+
+      const countMatch = s.match(/(\d+(?:\.\d+)?)\s*(枚|本|個|ロール|袋|パック|缶|箱|包)/);
+      if (countMatch) {
+        const qty = Number(countMatch[1]);
+        if (qty > 0) return { qty, unit: countMatch[2] };
+      }
+
+      const measureMatch = s.match(/(\d+(?:\.\d+)?)\s*(kg|g|mL|ml|L|リットル)/i);
+      if (measureMatch) {
+        const qty = Number(measureMatch[1]);
+        let unit = measureMatch[2];
+        if (/^ml$/i.test(unit)) unit = "ml";
+        else if (/^l$/i.test(unit)) unit = "L";
+        else unit = unit.toLowerCase();
+        if (qty > 0) return { qty, unit };
+      }
+
+      return null;
+    }
+
+    function normalizeRecord(raw) {
+      if (!raw || typeof raw !== "object") return null;
+
+      const productName = String(raw.productName ?? "").trim();
+      const storeName = String(raw.storeName ?? "").trim();
+      const price = Number(raw.price);
+      if (!productName || !storeName || !Number.isFinite(price) || price <= 0) {
+        return null;
+      }
+
+      const taxType = String(raw.taxType ?? "税込").trim() === "税抜" ? "税抜" : "税込";
+      const taxIncludedRef = taxType === "税抜" ? Math.round(price * 1.1) : price;
+      const capacity = String(raw.capacity ?? "").trim();
+      const unitInfo = parseUnitFromCapacity(capacity);
+      const unitPrice = unitInfo ? taxIncludedRef / unitInfo.qty : null;
+
+      const lat = parseCoord(raw.lat, -90, 90);
+      const lng = parseCoord(raw.lng, -180, 180);
+      const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
+
+      const category = String(raw.category ?? "").trim();
+      const janCode = String(raw.janCode ?? raw.jan ?? "").replace(/^'/, "").trim();
+      const address = String(raw.address ?? "").trim();
+      const hours = String(raw.hours ?? "").trim();
+      const checkedDate = String(raw.checkedDate ?? "").trim();
+      const memo = String(raw.memo ?? "").trim();
+
+      return {
+        productName,
+        category,
+        janCode,
+        storeName,
+        address,
+        hours,
+        capacity,
+        price,
+        taxType,
+        taxIncludedRef,
+        unitInfo,
+        unitPrice,
+        lat: hasCoords ? lat : null,
+        lng: hasCoords ? lng : null,
+        checkedDate,
+        memo,
+        searchText: normalizeSearchText([productName, category, capacity, janCode, storeName, address].join(" "))
       };
+    }
 
-      // サンプルデータ（prices.json に承認済みデータが1件以上登録されると自動的に切り替わります）
-      const SAMPLE_RECORDS = [
-        {
-          id: "sample-1",
-          category: "可燃ごみ袋 45L",
-          productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
-          jan: "4901111000451",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 228,
-          taxType: "税抜",
-          storeName: "ドラッグストア マツモト（サンプル店）",
-          address: "名古屋市緑区鳴海町字向田1-1",
-          lat: 35.0785,
-          lng: 136.9505,
-          hours: "9:00〜22:00",
-          confirmedAt: "2026-12-15 14:20",
-          saleNote: "アプリ会員限定チラシ特売",
-          isOld: false
-        },
-        {
-          id: "sample-2",
-          category: "可燃ごみ袋 45L",
-          productName: "名古屋市指定 可燃ごみ袋 45L（20枚入・大容量）",
-          jan: "4901111000452",
-          sheets: 20,
-          unitLabel: "枚",
-          price: 468,
-          taxType: "税抜",
-          storeName: "ホームセンター カインズ系（サンプル店）",
-          address: "名古屋市港区当知2-100",
-          lat: 35.1078,
-          lng: 136.8615,
-          hours: "9:00〜20:00",
-          confirmedAt: "2026-12-14 11:05",
-          saleNote: "お徳用20枚パック",
-          isOld: false
-        },
-        {
-          id: "sample-3",
-          category: "可燃ごみ袋 45L",
-          productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
-          jan: "4901111000451",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 248,
-          taxType: "税抜",
-          storeName: "スーパー ヤマナカ系（サンプル店）",
-          address: "名古屋市千種区覚王山通8-10",
-          lat: 35.1662,
-          lng: 136.9547,
-          hours: "9:30〜21:50",
-          confirmedAt: "2026-12-12 17:40",
-          saleNote: "",
-          isOld: false
-        },
-        {
-          id: "sample-4",
-          category: "可燃ごみ袋 45L",
-          productName: "名古屋市指定 可燃ごみ袋 45L（10枚入）",
-          jan: "4901111000451",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 258,
-          taxType: "税抜",
-          storeName: "ディスカウント ドンキ系（サンプル店）",
-          address: "名古屋市中区栄3-15-1",
-          lat: 35.1668,
-          lng: 136.9068,
-          hours: "24時間営業",
-          confirmedAt: "2026-11-20 10:15",
-          saleNote: "",
-          isOld: true
-        },
-        {
-          id: "sample-5",
-          category: "可燃ごみ袋 30L",
-          productName: "名古屋市指定 可燃ごみ袋 30L（10枚入）",
-          jan: "4901111000301",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 178,
-          taxType: "税抜",
-          storeName: "ドラッグストア スギ薬局系（サンプル店）",
-          address: "名古屋市名東区藤が丘120",
-          lat: 35.1822,
-          lng: 137.0215,
-          hours: "9:00〜22:00",
-          confirmedAt: "2026-12-15 16:00",
-          saleNote: "15%OFFクーポン対象",
-          isOld: false
-        },
-        {
-          id: "sample-6",
-          category: "可燃ごみ袋 30L",
-          productName: "名古屋市指定 可燃ごみ袋 30L（10枚入）",
-          jan: "4901111000301",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 198,
-          taxType: "税抜",
-          storeName: "スーパー フィール系（サンプル店）",
-          address: "名古屋市天白区植田3-50",
-          lat: 35.1285,
-          lng: 136.9852,
-          hours: "10:00〜21:00",
-          confirmedAt: "2026-12-13 13:10",
-          saleNote: "",
-          isOld: false
-        },
-        {
-          id: "sample-7",
-          category: "可燃ごみ袋 20L",
-          productName: "名古屋市指定 可燃ごみ袋 20L（10枚入）",
-          jan: "4901111000201",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 128,
-          taxType: "税抜",
-          storeName: "ドラッグストア V・drug系（サンプル店）",
-          address: "名古屋市瑞穂区新瑞橋1-5",
-          lat: 35.1178,
-          lng: 136.9355,
-          hours: "9:00〜21:45",
-          confirmedAt: "2026-12-15 09:30",
-          saleNote: "ポイント3倍デー",
-          isOld: false
-        },
-        {
-          id: "sample-8",
-          category: "可燃ごみ袋 10L",
-          productName: "名古屋市指定 可燃ごみ袋 10L（10枚入）",
-          jan: "4901111000101",
-          sheets: 10,
-          unitLabel: "枚",
-          price: 78,
-          taxType: "税抜",
-          storeName: "スーパー バロー系（サンプル店）",
-          address: "名古屋市中川区高畑2-10",
-          lat: 35.1485,
-          lng: 136.8542,
-          hours: "9:30〜21:00",
-          confirmedAt: "2026-12-14 18:00",
-          saleNote: "",
-          isOld: false
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function buildSubmitUrl(items) {
+      const base = "./submit.html";
+      const q = state.query.trim();
+      if (!q) return base;
+
+      const params = new URLSearchParams();
+      if (/^\d{8,13}$/.test(toHalfWidthDigits(q).replace(/[\s-]/g, ""))) {
+        params.set("jan", toHalfWidthDigits(q).replace(/[\s-]/g, ""));
+      } else {
+        params.set("product", q.slice(0, 120));
+        const cats = new Set(items.map((i) => i.category).filter(Boolean));
+        if (cats.size === 1) {
+          params.set("category", Array.from(cats)[0]);
         }
-      ];
-
-      let priceRecords = APP_CONFIG.showSampleWhenEmpty ? SAMPLE_RECORDS.slice() : [];
-      let currentSearchQuery = "";
-      let userCoords = null; // { lat, lng, label }
-
-      const searchInputEl = document.getElementById("productSearchInput");
-      const searchBtnEl = document.getElementById("searchBtn");
-      const clearBtnEl = document.getElementById("clearBtn");
-      const getLocationBtnEl = document.getElementById("getLocationBtn");
-      const locationStatusEl = document.getElementById("locationStatus");
-      const distanceSelectEl = document.getElementById("distanceSelect");
-      const comparisonListEl = document.getElementById("comparisonList");
-      const datalistEl = document.getElementById("registeredProductsList");
-      const sampleNoticeEl = document.getElementById("sampleNotice");
-      const headerPostLinkEl = document.getElementById("headerPostLink");
-      const floatingPostLinkEl = document.getElementById("floatingPostLink");
-
-      // HTMLエスケープ（記号入りデータによる表示崩れ・XSS防止）
-      function escapeHtml(value) {
-        return String(value === null || value === undefined ? "" : value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
       }
+      const qs = params.toString();
+      return qs ? base + "?" + qs : base;
+    }
 
-      // 「45L・10枚」「500ml」などから単価計算用の数量・単位を抽出（submit.htmlと共通ルール）
-      function parseUnitFromCapacity(capacityStr) {
-        const text = String(capacityStr || "").trim();
-        if (!text) return { qty: null, unit: "" };
-
-        const countMatch = text.match(/(\d+(?:\.\d+)?)\s*(枚|本|個|ロール|袋|パック|缶|箱|包)/);
-        const measureMatch = text.match(/(\d+(?:\.\d+)?)\s*(kg|g|ml|mL|L|リットル)/i);
-        const match = countMatch || measureMatch;
-        if (!match) return { qty: null, unit: "" };
-
-        const qty = Number(match[1]);
-        if (!Number.isFinite(qty) || qty <= 0) return { qty: null, unit: "" };
-
-        return { qty: qty, unit: match[2] };
+    function buildMapUrl(item) {
+      if (item.lat !== null && item.lng !== null) {
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.lat + "," + item.lng);
       }
+      const text = [item.storeName, item.address].filter(Boolean).join(" ");
+      return text ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(text) : "";
+    }
 
-      // 最終確認日から一定日数が経過しているか判定
-      function checkIsOld(dateStr, fallback) {
-        if (typeof fallback === "boolean") return fallback;
-        const m = String(dateStr || "").trim().replace(/\//g, "-").match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (!m) return false;
-        const checked = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-        if (Number.isNaN(checked.getTime())) return false;
-        const diffDays = (Date.now() - checked.getTime()) / (1000 * 60 * 60 * 24);
-        return diffDays >= APP_CONFIG.oldDataThresholdDays;
-      }
+    function getFilteredItems() {
+      const qNorm = normalizeSearchText(state.query);
+      let matched = state.allItems.slice();
 
-      // GAS出力の prices.json レコードと既存サンプル形式の両方を共通形式へ変換
-      function normalizeRecord(raw, index) {
-        if (!raw || typeof raw !== "object") return null;
+      if (qNorm) {
+        const tokens = qNorm.split(" ").filter(Boolean);
+        const directMatches = matched.filter((item) =>
+          tokens.every((tok) => item.searchText.includes(tok))
+        );
 
-        const productName = String(raw.productName || "").trim();
-        const storeName = String(raw.storeName || "").trim();
-        if (!productName || !storeName) return null;
+        // 直接一致した商品のカテゴリーに属する他店舗データも比較対象に含める
+        const matchedCategories = new Set(
+          directMatches.map((i) => i.category).filter(Boolean)
+        );
 
-        const rawPrice = raw.price != null ? raw.price : raw.priceExTax;
-        const rawPriceStr = String(rawPrice == null ? "" : rawPrice).replace(/[,円\s]/g, "");
-        if (!rawPriceStr) return null;
-        const priceNum = Number(rawPriceStr);
-        if (!Number.isFinite(priceNum) || priceNum < 0) return null;
-
-        const capacity = String(raw.capacity || "").trim();
-        let unitQty = Number(raw.sheets);
-        let unitLabel = String(raw.unitLabel || "枚").trim();
-        if (!Number.isFinite(unitQty) || unitQty <= 0) {
-          const parsedUnit = parseUnitFromCapacity(capacity);
-          unitQty = parsedUnit.qty;
-          unitLabel = parsedUnit.unit;
-        }
-
-        const taxType = raw.taxType === "税込" ? "税込" : "税抜";
-        const jan = String(raw.jan || raw.janCode || "").replace(/^'/, "").trim();
-        const confirmedAt = String(raw.confirmedAt || raw.checkedDate || "").trim().replace(/\//g, "-");
-
-        const latNum = raw.lat != null && raw.lat !== "" ? Number(raw.lat) : NaN;
-        const lngNum = raw.lng != null && raw.lng !== "" ? Number(raw.lng) : NaN;
-        const hasCoords = Number.isFinite(latNum) && Number.isFinite(lngNum) &&
-          latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180;
-
-        return {
-          id: raw.id != null ? raw.id : "approved-" + index,
-          category: String(raw.category || "").trim(),
-          productName: productName,
-          capacity: capacity,
-          jan: jan,
-          sheets: unitQty,
-          unitLabel: unitLabel,
-          price: Math.round(priceNum),
-          taxType: taxType,
-          storeName: storeName,
-          address: String(raw.address || "").trim(),
-          lat: hasCoords ? latNum : null,
-          lng: hasCoords ? lngNum : null,
-          hours: String(raw.hours || "").trim(),
-          confirmedAt: confirmedAt,
-          saleNote: String(raw.saleNote || raw.memo || "").trim(),
-          isOld: checkIsOld(confirmedAt, raw.isOld)
-        };
-      }
-
-      // 承認済みデータ（prices.json）を読み込み（失敗・空時はサンプル表示へ安全フォールバック）
-      async function loadApprovedPrices() {
-        try {
-          const separator = APP_CONFIG.pricesJsonUrl.includes("?") ? "&" : "?";
-          const res = await fetch(APP_CONFIG.pricesJsonUrl + separator + "t=" + Date.now(), {
-            cache: "no-store"
+        if (matchedCategories.size === 1 && directMatches.length > 0 && tokens.length === 1) {
+          const cat = Array.from(matchedCategories)[0];
+          const seen = new Set(directMatches);
+          matched = directMatches.slice();
+          state.allItems.forEach((item) => {
+            if (!seen.has(item) && item.category === cat) {
+              matched.push(item);
+            }
           });
-          if (!res.ok) return null;
-
-          const data = await res.json();
-          if (!Array.isArray(data)) return null;
-
-          return data
-            .map(function (item, idx) {
-              return normalizeRecord(item, idx);
-            })
-            .filter(Boolean);
-        } catch (_) {
-          // file:// で直接開いた場合やオフライン時でも画面が真っ白にならないよう安全に無視
-          return null;
+        } else {
+          matched = directMatches;
         }
       }
 
-      // 検索語がある場合は submit.html へ引き継ぐ（submit.html の prefillFromQuery 対応）
-      function updateSubmitLinks() {
-        const baseUrl = APP_CONFIG.submitPageUrl;
-        const query = currentSearchQuery.trim();
-        let targetUrl = baseUrl;
+      // 距離計算
+      const withDistance = matched.map((item) => {
+        const distanceKm =
+          state.userCoords && item.lat !== null && item.lng !== null
+            ? haversineKm(state.userCoords.lat, state.userCoords.lng, item.lat, item.lng)
+            : null;
+        return { ...item, distanceKm };
+      });
 
-        if (query) {
-          const params = new URLSearchParams();
-          const digitsOnly = query.replace(/[-\s]/g, "");
-          if (/^\d{8,13}$/.test(digitsOnly)) {
-            params.set("jan", digitsOnly);
-          } else {
-            params.set("product", query.slice(0, 120));
+      // 距離絞り込み（現在地取得済みかつ上限指定時）
+      let excludedNoCoords = 0;
+      let filtered = withDistance;
+      if (state.userCoords && state.maxDistanceKm !== null) {
+        filtered = withDistance.filter((item) => {
+          if (item.distanceKm === null) {
+            excludedNoCoords++;
+            return false;
           }
-          targetUrl = baseUrl + "?" + params.toString();
+          return item.distanceKm <= state.maxDistanceKm;
+        });
+      }
+
+      // 並び替え
+      filtered.sort((a, b) => {
+        if (state.sortBy === "distance" && state.userCoords) {
+          if (a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
+          if (a.distanceKm !== null) return -1;
+          if (b.distanceKm !== null) return 1;
         }
+        if (state.sortBy === "price") {
+          return a.taxIncludedRef - b.taxIncludedRef;
+        }
+        if (state.sortBy === "date") {
+          const dDiff = (b.checkedDate || "").localeCompare(a.checkedDate || "");
+          if (dDiff !== 0) return dDiff;
+        }
+        // デフォルト: 単価が安い順（単位が同じ/取得済みを優先、同条件・未算出は税込換算価格順）
+        if (a.unitPrice !== null && b.unitPrice !== null) {
+          if (a.unitPrice !== b.unitPrice) return a.unitPrice - b.unitPrice;
+        } else if (a.unitPrice !== null) {
+          return -1;
+        } else if (b.unitPrice !== null) {
+          return 1;
+        }
+        return a.taxIncludedRef - b.taxIncludedRef;
+      });
 
-        if (headerPostLinkEl) headerPostLinkEl.setAttribute("href", targetUrl);
-        if (floatingPostLinkEl) floatingPostLinkEl.setAttribute("href", targetUrl);
+      return { items: filtered, excludedNoCoords };
+    }
+
+    function formatUnitPrice(val) {
+      if (val < 10) return val.toFixed(2);
+      return val.toFixed(1);
+    }
+
+    function render() {
+      clearSearchBtn.classList.toggle("is-visible", state.query.length > 0);
+
+      if (!state.loaded) {
+        resultCount.textContent = "読み込み中…";
+        return;
       }
 
-      // 登録商品・カテゴリー候補の更新
-      function refreshProductSuggestions() {
-        if (!datalistEl) return;
-        const uniqueCategories = [...new Set(priceRecords.map(r => r.category).filter(Boolean))];
-        const uniqueNames = [...new Set(priceRecords.map(r => r.productName).filter(Boolean))];
-
-        datalistEl.innerHTML = [...uniqueCategories, ...uniqueNames]
-          .map(val => `<option value="${escapeHtml(val)}"></option>`)
-          .join("");
+      if (state.loadError) {
+        resultCount.textContent = "データを読み込めませんでした";
+        missingCoordsNote.style.display = "none";
+        comparisonList.innerHTML =
+          '<div class="empty-state">' +
+          '<h2 class="empty-title">価格データを読み込めませんでした</h2>' +
+          '<p class="empty-desc">' + escapeHtml(state.loadError) + '</p>' +
+          '<a class="btn btn-dark" href="./submit.html">＋ 商品・価格を追加</a>' +
+          '</div>';
+        return;
       }
 
-      function executeProductSearch() {
-        currentSearchQuery = searchInputEl ? searchInputEl.value.trim() : "";
-        updateSubmitLinks();
-        renderAll();
+      if (state.allItems.length === 0) {
+        resultCount.textContent = "登録件数：0件";
+        missingCoordsNote.style.display = "none";
+        headerAddBtn.href = "./submit.html";
+        comparisonList.innerHTML =
+          '<div class="empty-state">' +
+          '<h2 class="empty-title">承認済みの価格データはまだありません</h2>' +
+          '<p class="empty-desc">商品・価格を追加し、管理スプレッドシートで「承認済み」に変更して<br><code>prices.json</code> を更新すると、ここに価格比較が表示されます。</p>' +
+          '<a class="btn btn-dark" href="./submit.html">＋ 商品・価格を追加</a>' +
+          '</div>';
+        return;
       }
 
-      function clearProductSearch() {
-        if (searchInputEl) searchInputEl.value = "";
-        currentSearchQuery = "";
-        updateSubmitLinks();
-        renderAll();
+      const { items, excludedNoCoords } = getFilteredItems();
+      const submitUrl = buildSubmitUrl(items);
+      headerAddBtn.href = submitUrl;
+
+      resultCount.textContent = state.query.trim()
+        ? "検索結果：" + items.length + "件（全 " + state.allItems.length + " 件中）"
+        : "全 " + items.length + " 件";
+
+      if (excludedNoCoords > 0) {
+        missingCoordsNote.textContent = "※緯度・経度が未登録の店舗（" + excludedNoCoords + "件）は距離絞り込みの対象外です。";
+        missingCoordsNote.style.display = "block";
+      } else {
+        missingCoordsNote.style.display = "none";
       }
 
-      // 2点間の直線距離（km）を計算
-      function calcDistanceKm(lat1, lng1, lat2, lng2) {
-        const R = 6371;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLng = (lng2 - lng1) * Math.PI / 180;
-        const a =
-          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-          Math.sin(dLng / 2) * Math.sin(dLng / 2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c;
+      if (items.length === 0) {
+        comparisonList.innerHTML =
+          '<div class="empty-state">' +
+          '<h2 class="empty-title">条件に一致する価格データが見つかりませんでした</h2>' +
+          '<p class="empty-desc">キーワードや距離条件を変更するか、この商品の価格を新しく追加できます。</p>' +
+          '<a class="btn btn-dark" href="' + escapeHtml(submitUrl) + '">＋ 商品・価格を追加</a>' +
+          '</div>';
+        return;
       }
 
-      // ブラウザから現在地を取得
-      function requestUserLocation(onSuccessCallback) {
+      // 最安値の判定（単価順のときは同一単位内で最安、または全体先頭1件にのみ印を付ける）
+      const uniqueUnits = new Set(items.filter((i) => i.unitInfo).map((i) => i.unitInfo.unit));
+      const allHaveSameUnit = items.every((i) => i.unitInfo) && uniqueUnits.size === 1;
+      const canMarkBest =
+        items.length >= 2 &&
+        (state.sortBy === "price" || (state.sortBy === "unit" && allHaveSameUnit));
+
+      const html = items.map((item, idx) => {
+        const isBest = canMarkBest && idx === 0;
+        const mapUrl = buildMapUrl(item);
+        const distanceLabel = item.distanceKm !== null
+          ? (item.distanceKm < 1 ? Math.round(item.distanceKm * 1000) + "m" : item.distanceKm.toFixed(1) + "km")
+          : "";
+
+        const badges = [];
+        if (isBest) badges.push('<span class="badge badge-dark">この条件で最安</span>');
+        if (item.category) badges.push('<span class="badge">' + escapeHtml(item.category) + '</span>');
+        if (distanceLabel) badges.push('<span class="badge">約 ' + escapeHtml(distanceLabel) + '</span>');
+
+        const subParts = [];
+        if (item.capacity) subParts.push(escapeHtml(item.capacity));
+        if (item.janCode) subParts.push("JAN: " + escapeHtml(item.janCode));
+
+        const priceHtml = item.unitPrice !== null && item.unitInfo
+          ? '<div class="unit-price">' + escapeHtml(formatUnitPrice(item.unitPrice)) + '円 <span class="unit-label">/ ' + escapeHtml(item.unitInfo.unit) + '</span></div>' +
+            '<div class="total-price">' + escapeHtml(item.price.toLocaleString("ja-JP")) + '円（' + escapeHtml(item.taxType) + '）</div>'
+          : '<div class="unit-price">' + escapeHtml(item.price.toLocaleString("ja-JP")) + '円 <span class="unit-label">（' + escapeHtml(item.taxType) + '）</span></div>';
+
+        const taxNote = item.taxType === "税抜"
+          ? '<div class="tax-note">税込参考(10%): ' + escapeHtml(item.taxIncludedRef.toLocaleString("ja-JP")) + '円</div>'
+          : "";
+
+        const storeDetails = [];
+        if (item.address) storeDetails.push(escapeHtml(item.address));
+        if (item.hours) storeDetails.push("営業: " + escapeHtml(item.hours));
+
+        return (
+          '<article class="item-card' + (isBest ? ' is-best' : '') + '">' +
+            '<div>' +
+              (badges.length > 0 ? '<div class="item-badges">' + badges.join("") + '</div>' : '') +
+              '<h2 class="item-title">' + escapeHtml(item.productName) + '</h2>' +
+              (subParts.length > 0 ? '<p class="item-sub">' + subParts.join(" ／ ") + '</p>' : '') +
+              '<div class="store-block">' +
+                '<div class="store-name-row">' +
+                  '<span>' + escapeHtml(item.storeName) + '</span>' +
+                  (mapUrl ? '<a class="map-link" href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">地図で見る</a>' : '') +
+                '</div>' +
+                (storeDetails.length > 0 ? '<div class="store-meta">' + storeDetails.join(" ／ ") + '</div>' : '') +
+              '</div>' +
+              (item.memo ? '<div class="item-memo">' + escapeHtml(item.memo) + '</div>' : '') +
+            '</div>' +
+            '<div class="price-col">' +
+              priceHtml +
+              taxNote +
+              (item.checkedDate ? '<div class="checked-date">確認日: ' + escapeHtml(item.checkedDate) + '</div>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      comparisonList.innerHTML = html;
+    }
+
+    async function loadPrices() {
+      try {
+        const res = await fetch(PRICES_JSON_URL, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error("prices.json の取得に失敗しました（HTTP " + res.status + "）。");
+        }
+        const raw = await res.json();
+        const rows = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
+        state.allItems = rows.map(normalizeRecord).filter(Boolean);
+        state.loadError = "";
+      } catch (err) {
+        state.allItems = [];
+        state.loadError = "ローカルで直接ファイルを開いている場合や、prices.json が未配置・書式エラーの可能性があります。";
+      } finally {
+        state.loaded = true;
+        render();
+      }
+    }
+
+    function applyInitialQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      if (q) {
+        state.query = q.trim();
+        searchInput.value = state.query;
+      }
+    }
+
+    function bindEvents() {
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.query = searchInput.value.trim();
+        render();
+      });
+
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        render();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.query = "";
+        searchInput.value = "";
+        searchInput.focus();
+        render();
+      });
+
+      distanceSelect.addEventListener("change", () => {
+        const val = distanceSelect.value;
+        state.maxDistanceKm = val ? Number(val) : null;
+        render();
+      });
+
+      sortSelect.addEventListener("change", () => {
+        state.sortBy = sortSelect.value;
+        render();
+      });
+
+      locateBtn.addEventListener("click", () => {
+        locationError.style.display = "none";
         if (!navigator.geolocation) {
-          if (locationStatusEl) {
-            locationStatusEl.textContent = "お使いのブラウザは位置情報に対応していません。";
-          }
+          locationError.textContent = "お使いのブラウザは位置情報の取得に対応していません。";
+          locationError.style.display = "block";
           return;
         }
-
-        if (locationStatusEl) {
-          locationStatusEl.textContent = "現在地を取得しています...";
-        }
+        locateBtn.disabled = true;
+        locateBtn.textContent = "現在地を取得中…";
 
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            userCoords = {
+            state.userCoords = {
               lat: pos.coords.latitude,
-              lng: pos.coords.longitude,
-              label: "現在地（GPS取得済み）"
+              lng: pos.coords.longitude
             };
-            if (getLocationBtnEl) {
-              getLocationBtnEl.classList.add("acquired");
-              getLocationBtnEl.textContent = "📍 現在地を取得済み";
-            }
-            if (locationStatusEl) {
-              locationStatusEl.textContent = `基準地点：${userCoords.label}（緯度 ${userCoords.lat.toFixed(4)}, 経度 ${userCoords.lng.toFixed(4)}）`;
-            }
-            renderAll();
-            if (typeof onSuccessCallback === "function") onSuccessCallback();
+            locateBtn.disabled = false;
+            locateBtn.textContent = "現在地を更新";
+            distanceSelect.style.display = "inline-block";
+            sortDistanceOption.disabled = false;
+            locationActiveText.textContent = "現在地を基準に距離を表示中";
+            locationActiveBar.classList.add("is-visible");
+            render();
           },
           () => {
-            if (locationStatusEl) {
-              locationStatusEl.textContent = "位置情報の取得が許可されませんでした。ブラウザの設定をご確認ください。";
-            }
-            if (distanceSelectEl) distanceSelectEl.value = "all";
-            renderAll();
+            locateBtn.disabled = false;
+            locateBtn.textContent = "現在地から探す";
+            locationError.textContent = "位置情報を取得できませんでした。ブラウザの位置情報許可をご確認ください。";
+            locationError.style.display = "block";
           },
-          { enableHighAccuracy: true, timeout: 8000 }
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
         );
-      }
+      });
 
-      function calcUnitPrice(item) {
-        const qty = Number(item.sheets);
-        if (!Number.isFinite(qty) || qty <= 0) return Number.POSITIVE_INFINITY;
-        return Number(item.price) / qty;
-      }
-
-      function calcTaxIncluded10(priceExTax) {
-        return Math.floor(Number(priceExTax) * 1.1);
-      }
-
-      function formatYen(value) {
-        const num = Number(value);
-        if (!Number.isFinite(num)) return "-";
-        return num.toLocaleString("ja-JP");
-      }
-
-      function getFilteredData() {
-        const maxDistance = distanceSelectEl ? distanceSelectEl.value : "all";
-        const queryLower = currentSearchQuery.toLowerCase();
-
-        // まず距離情報を付与・絞り込み
-        let items = priceRecords.map(item => {
-          const hasValidCoords =
-            typeof item.lat === "number" && Number.isFinite(item.lat) &&
-            typeof item.lng === "number" && Number.isFinite(item.lng);
-          const distanceKm = (userCoords && hasValidCoords)
-            ? calcDistanceKm(userCoords.lat, userCoords.lng, item.lat, item.lng)
-            : null;
-          return { ...item, distanceKm };
-        });
-
-        if (maxDistance !== "all" && userCoords) {
-          const limit = Number(maxDistance);
-          items = items.filter(item => item.distanceKm !== null && item.distanceKm <= limit);
+      clearLocationBtn.addEventListener("click", () => {
+        state.userCoords = null;
+        state.maxDistanceKm = null;
+        distanceSelect.value = "";
+        distanceSelect.style.display = "none";
+        sortDistanceOption.disabled = true;
+        if (state.sortBy === "distance") {
+          state.sortBy = "unit";
+          sortSelect.value = "unit";
         }
+        locateBtn.textContent = "現在地から探す";
+        locationActiveBar.classList.remove("is-visible");
+        locationError.style.display = "none";
+        render();
+      });
+    }
 
-        // 検索語がある場合、一致する商品・カテゴリーを抽出（カテゴリー設定済みの単一カテゴリーなら同カテゴリーを比較）
-        if (queryLower) {
-          const directMatches = items.filter(item => {
-            const target = `${item.productName} ${item.category} ${item.capacity} ${item.jan} ${item.storeName}`.toLowerCase();
-            return target.includes(queryLower);
-          });
-
-          const matchedCategories = [...new Set(directMatches.map(m => m.category).filter(Boolean))];
-          if (matchedCategories.length === 1 && matchedCategories[0] !== "未分類" && matchedCategories[0] !== "その他") {
-            const targetCategoryName = matchedCategories[0];
-            items = items.filter(item => item.category === targetCategoryName);
-          } else {
-            items = directMatches;
-          }
-        }
-
-        // 単価の安い順にソート（単価算出不可の項目は末尾）
-        items.sort((a, b) => calcUnitPrice(a) - calcUnitPrice(b));
-
-        return items;
-      }
-
-      function renderDistanceBadge(distanceKm) {
-        if (distanceKm === null || distanceKm === undefined) return "";
-        return `<span class="distance-tag">現在地から約 ${distanceKm.toFixed(1)} km</span>`;
-      }
-
-      function renderComparisonList(items) {
-        if (!comparisonListEl) return;
-
-        if (items.length === 0) {
-          comparisonListEl.innerHTML = `<p class="empty-msg">該当する店舗データがありません。</p>`;
-          return;
-        }
-
-        comparisonListEl.innerHTML = items.map(item => {
-          const rawUnit = calcUnitPrice(item);
-          const unitBadgeText = Number.isFinite(rawUnit)
-            ? `1${escapeHtml(item.unitLabel || "個")} ${rawUnit >= 10 ? rawUnit.toFixed(1) : rawUnit.toFixed(2)}円`
-            : "単価 -";
-
-          const priceSubHtml = item.taxType === "税込"
-            ? `<div class="price-sub">税込価格</div>`
-            : `<div class="price-sub">税込参考(10%): ${formatYen(calcTaxIncluded10(item.price))}円</div>`;
-
-          const metaParts = [];
-          if (item.address) metaParts.push(escapeHtml(item.address));
-          if (item.hours) metaParts.push(`営業: ${escapeHtml(item.hours)}`);
-          const metaHtml = metaParts.length > 0
-            ? `<div class="store-meta">${metaParts.join(" / ")}</div>`
-            : "";
-
-          const detailParts = [];
-          if (item.category) detailParts.push(`カテゴリー: ${escapeHtml(item.category)}`);
-          detailParts.push(`商品: ${escapeHtml(item.productName)}`);
-          if (item.capacity) detailParts.push(`規格: ${escapeHtml(item.capacity)}`);
-          detailParts.push(`JAN: ${escapeHtml(item.jan || "未登録")}`);
-
-          const updatedText = item.confirmedAt
-            ? `最終確認日時: ${escapeHtml(item.confirmedAt)}${item.isOld ? "（※登録日時が経過しています）" : ""}`
-            : "最終確認日時: 未登録";
-
-          return `
-            <div class="compare-item">
-              <div class="store-header">
-                <div>
-                  <h3 class="store-name">
-                    ${escapeHtml(item.storeName)}
-                    ${renderDistanceBadge(item.distanceKm)}
-                    ${item.saleNote ? `<span class="sale-tag">${escapeHtml(item.saleNote)}</span>` : ""}
-                  </h3>
-                  ${metaHtml}
-                  <div class="store-detail">${detailParts.join(" / ")}</div>
-                </div>
-                <div class="price-box">
-                  <div class="price-main">${formatYen(item.price)}<small>円(${escapeHtml(item.taxType)})</small></div>
-                  ${priceSubHtml}
-                  <div class="price-unit">${unitBadgeText}</div>
-                </div>
-              </div>
-              <div class="store-updated">${updatedText}</div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      function renderAll() {
-        const items = getFilteredData();
-        renderComparisonList(items);
-      }
-
-      // イベント登録（nullチェック付きで白画面エラーを防止）
-      if (searchBtnEl) searchBtnEl.addEventListener("click", executeProductSearch);
-      if (clearBtnEl) clearBtnEl.addEventListener("click", clearProductSearch);
-      if (searchInputEl) {
-        searchInputEl.addEventListener("input", function () {
-          currentSearchQuery = this.value.trim();
-          updateSubmitLinks();
-          renderAll();
-        });
-        searchInputEl.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            executeProductSearch();
-          }
-        });
-      }
-      if (getLocationBtnEl) {
-        getLocationBtnEl.addEventListener("click", function () {
-          requestUserLocation();
-        });
-      }
-      if (distanceSelectEl) {
-        distanceSelectEl.addEventListener("change", function () {
-          if (this.value !== "all" && !userCoords) {
-            requestUserLocation();
-          } else {
-            renderAll();
-          }
-        });
-      }
-
-      // 初回起動：まず即描画し、続いて prices.json の承認済みデータを取得して反映
-      async function init() {
-        updateSubmitLinks();
-        refreshProductSuggestions();
-        renderAll();
-
-        const approved = await loadApprovedPrices();
-        if (approved && approved.length > 0) {
-          priceRecords = approved;
-          if (sampleNoticeEl) sampleNoticeEl.hidden = true;
-          refreshProductSuggestions();
-          renderAll();
-        } else if (!APP_CONFIG.showSampleWhenEmpty) {
-          priceRecords = [];
-          if (sampleNoticeEl) sampleNoticeEl.hidden = true;
-          refreshProductSuggestions();
-          renderAll();
-        }
-      }
-
-      init();
-    })();
+    applyInitialQuery();
+    bindEvents();
+    loadPrices();
   </script>
 </body>
 </html>
