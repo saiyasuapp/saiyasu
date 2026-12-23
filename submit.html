@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品・価格を追加｜一番安いがわかるサイト</title>
+  <meta name="description" content="商品・店舗・価格情報を投稿するページです。内容確認・承認後にサイトの一覧へ反映されます。">
+  <meta name="robots" content="noindex, follow">
+  <style>
+    :root { --bg: #FFFFFF; --bg-subtle: #FAFAFA; --bg-muted: #F5F5F5; --border: #E5E5E5; --border-strong: #D4D4D4; --text: #171717; --text-secondary: #525252; --text-muted: #737373; --accent: #171717; --accent-hover: #262626; --accent-text: #FFFFFF; --radius: 10px; --radius-sm: 8px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; background-color: var(--bg-subtle); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .header { background-color: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 680px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back-link { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--bg); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease; }
+    .back-link:hover { background-color: var(--bg-muted); }
+    .site-label { font-size: 14px; font-weight: 700; color: var(--text); text-align: right; }
+    .container { max-width: 680px; margin: 0 auto; padding: 20px 16px 56px; }
+    .page-head { margin-bottom: 18px; }
+    .page-title { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .page-lead { margin: 0; font-size: 13px; color: var(--text-secondary); }
+    .banner { background-color: var(--bg-muted); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; font-size: 13px; color: var(--text); }
+    .banner strong { display: block; margin-bottom: 4px; }
+    .banner code { background-color: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+    .card { background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 18px; }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .label-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    label, .field-label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .badge-req { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background-color: var(--accent); color: var(--accent-text); }
+    .badge-opt { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background-color: var(--bg-muted); color: var(--text-secondary); border: 1px solid var(--border); }
+    input[type="text"], input[type="date"], textarea { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 15px; font-family: inherit; color: var(--text); background-color: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); appearance: none; -webkit-appearance: none; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--text); background-color: var(--bg-subtle); }
+    .help { margin: 5px 0 0; font-size: 12px; color: var(--text-muted); }
+    .price-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
+    .price-input-wrap { position: relative; display: flex; align-items: center; }
+    .price-input-wrap input { padding-right: 34px; }
+    .price-unit { position: absolute; right: 12px; font-size: 14px; color: var(--text-secondary); pointer-events: none; }
+    .segmented { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; background-color: var(--bg-muted); min-width: 132px; }
+    .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+    .segmented label { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--text-secondary); cursor: pointer; user-select: none; transition: background-color 0.15s ease, color 0.15s ease; }
+    .segmented input:checked + label { background-color: var(--accent); color: var(--accent-text); }
+    .preview-box { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--bg-subtle); font-size: 13px; color: var(--text-secondary); display: none; }
+    .preview-box.is-visible { display: block; }
+    .preview-box strong { color: var(--text); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .section-divider { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    details.optional-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); background-color: var(--bg-subtle); padding: 12px 14px; margin-bottom: 18px; }
+    details.optional-panel summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    details.optional-panel summary::-webkit-details-marker { display: none; }
+    details.optional-panel summary::after { content: "＋"; font-size: 15px; color: var(--text-muted); }
+    details.optional-panel[open] summary::after { content: "−"; }
+    .optional-body { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .char-counter { text-align: right; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+    .form-message { display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--bg-muted); color: var(--text); font-size: 13px; font-weight: 500; }
+    .form-message.is-visible { display: block; }
+    .btn-primary { width: 100%; min-height: 48px; padding: 12px 18px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background-color: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background-color 0.15s ease; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .btn-primary:disabled { background-color: var(--border-strong); border-color: var(--border-strong); color: var(--text-secondary); cursor: not-allowed; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--bg); color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit; text-decoration: none; cursor: pointer; }
+    .btn-secondary:hover { background-color: var(--bg-muted); }
+    .success-panel { display: none; background-color: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 28px 20px; text-align: center; }
+    .success-panel.is-visible { display: block; }
+    .success-title { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+    .success-text { margin: 0 0 22px; font-size: 14px; color: var(--text-secondary); }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .footer-note { margin-top: 16px; font-size: 12px; color: var(--text-muted); text-align: center; }
+    @media (max-width: 520px) { .price-grid, .two-col { grid-template-columns: 1fr; } .segmented { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="back-link" href="./index.html">← サイトへ戻る</a>
+      <span class="site-label">一番安いがわかるサイト</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">商品・価格を追加</h1>
+      <p class="page-lead">店頭で見かけた価格を送信できます。内容は管理者の確認・承認後に一覧へ反映されます。</p>
+    </div>
+
+    <div id="setupBanner" class="banner" style="display: none;">
+      <strong>初期設定が未完了です（管理者向け）</strong>
+      このファイルの <code>GAS_EXEC_URL</code> に、Google Apps Script をウェブアプリとしてデプロイした <code>/exec</code> URL を設定してから公開してください。
+    </div>
+
+    <div id="errorBox" class="form-message" role="alert"></div>
+
+    <form id="submitForm" class="card" novalidate>
+      <!-- スパム対策ハニーポット -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="productName">商品名</label>
+          <span class="badge-req">必須</span>
+        </div>
+        <input id="productName" name="productName" type="text" maxlength="120" placeholder="例：〇〇 指定可燃ごみ袋 45L 10枚入" required>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="category">カテゴリー</label>
+          <span class="badge-opt">任意</span>
+        </div>
+        <input id="category" name="category" type="text" maxlength="60" list="categorySuggestions" placeholder="例：可燃ごみ袋 45L、ティッシュ、牛乳">
+        <datalist id="categorySuggestions"></datalist>
+        <p class="help">同じカテゴリー名を入力すると、比較一覧でまとめて並べやすくなります。</p>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="field">
+        <div class="label-row">
+          <label for="storeName">店舗名</label>
+          <span class="badge-req">必須</span>
+        </div>
+        <input id="storeName" name="storeName" type="text" maxlength="120" placeholder="例：〇〇スーパー 〇〇店" required>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="address">店舗住所</label>
+          <span class="badge-opt">任意</span>
+        </div>
+        <input id="address" name="address" type="text" maxlength="200" placeholder="例：愛知県名古屋市〇〇区〇〇 1-2-3">
+        <p class="help">距離検索に使うための任意項目です。承認時に住所から位置情報（緯度・経度）を補完できます。</p>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="two-col field">
+        <div>
+          <div class="label-row">
+            <label for="capacity">容量・枚数</label>
+            <span class="badge-opt">任意</span>
+          </div>
+          <input id="capacity" name="capacity" type="text" maxlength="80" placeholder="例：45L・10枚 / 12ロール">
+          <p class="help">入力すると1枚・1個あたりの単価を自動計算します。</p>
+        </div>
+        <div>
+          <div class="label-row">
+            <label for="janCode">JANコード</label>
+            <span class="badge-opt">任意</span>
+          </div>
+          <input id="janCode" name="janCode" type="text" inputmode="numeric" maxlength="18" placeholder="例：4900000000000">
+          <p class="help">バーコード下の数字（8〜13桁）</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="price">販売価格</label>
+          <span class="badge-req">必須</span>
+        </div>
+        <div class="price-grid">
+          <div class="price-input-wrap">
+            <input id="price" name="price" type="text" inputmode="numeric" maxlength="10" placeholder="例：298" required>
+            <span class="price-unit">円</span>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="税込・税抜区分">
+            <input type="radio" id="taxInc" name="taxType" value="税込" checked>
+            <label for="taxInc">税込</label>
+            <input type="radio" id="taxExc" name="taxType" value="税抜">
+            <label for="taxExc">税抜</label>
+          </div>
+        </div>
+        <div id="unitPreview" class="preview-box" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="checkedDate">価格の確認日</label>
+          <span class="badge-req">必須</span>
+        </div>
+        <input id="checkedDate" name="checkedDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="memo">特売・セール情報 / メモ</label>
+          <span class="badge-opt">任意</span>
+        </div>
+        <textarea id="memo" name="memo" maxlength="300" placeholder="例：毎週火曜特売、会員価格、1家族2点まで など"></textarea>
+        <div class="char-counter"><span id="memoCount">0</span> / 300</div>
+      </div>
+
+      <details id="optionalDetails" class="optional-panel">
+        <summary>任意：営業時間・緯度・経度を入力する（空欄でも投稿できます）</summary>
+        <div class="optional-body">
+          <div class="field">
+            <div class="label-row">
+              <label for="hours">営業時間</label>
+              <span class="badge-opt">任意</span>
+            </div>
+            <input id="hours" name="hours" type="text" maxlength="80" placeholder="例：9:00〜22:00">
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="label-row">
+                <label for="lat">緯度（お店）</label>
+                <span class="badge-opt">任意</span>
+              </div>
+              <input id="lat" name="lat" type="text" inputmode="decimal" maxlength="16" placeholder="例：35.170915">
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="lng">経度（お店）</label>
+                <span class="badge-opt">任意</span>
+              </div>
+              <input id="lng" name="lng" type="text" inputmode="decimal" maxlength="16" placeholder="例：136.881537">
+            </div>
+          </div>
+          <p class="help">※現在地ではなく「お店の場所」の緯度・経度を入力してください。分からない場合は空欄のままで問題ありません。</p>
+        </div>
+      </details>
+
+      <button id="submitBtn" class="btn-primary" type="submit">送信する</button>
+      <p class="footer-note">送信データは非公開の管理領域へ記録され、確認・承認後のみサイトに掲載されます。</p>
+    </form>
+
+    <section id="successPanel" class="success-panel" aria-live="polite">
+      <h2 class="success-title">投稿を受け付けました</h2>
+      <p class="success-text">情報をお寄せいただきありがとうございます。内容を確認・承認した後、一覧へ反映されます。</p>
+      <div class="success-actions">
+        <button id="addAnotherBtn" class="btn-secondary" type="button">別の商品・価格を追加する</button>
+        <a class="btn-secondary" href="./index.html">サイトへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * 【設定済み】Google Apps Script のウェブアプリURL（末尾 /exec）
+     */
+    const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbzhzKTaygalqgQaMQ8Z1l6qSHqunkq_IvJ7SftRAa4qHAuLnyXsFywKuS-v_yV26Zxh/exec";
+
+    const form = document.getElementById("submitForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorBox = document.getElementById("errorBox");
+    const setupBanner = document.getElementById("setupBanner");
+    const successPanel = document.getElementById("successPanel");
+    const addAnotherBtn = document.getElementById("addAnotherBtn");
+    const memoInput = document.getElementById("memo");
+    const memoCount = document.getElementById("memoCount");
+    const unitPreview = document.getElementById("unitPreview");
+    const checkedDateInput = document.getElementById("checkedDate");
+    const optionalDetails = document.getElementById("optionalDetails");
+
+    let isSubmitting = false;
+
+    function getTodayJst() {
+      const fmt = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      return fmt.format(new Date());
+    }
+
+    function toHalfWidthDigits(str) {
+      return String(str || "").replace(/[０-９]/g, (ch) =>
+        String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+      );
+    }
+
+    function toHalfWidthNumber(str) {
+      return toHalfWidthDigits(String(str || "").trim())
+        .replace(/．/g, ".")
+        .replace(/[−ー―‐]/g, "-")
+        .replace(/\s+/g, "");
+    }
+
+    function parseUnitFromCapacity(capacity) {
+      const s = toHalfWidthNumber(capacity);
+      if (!s) return null;
+
+      // 例: "10枚×3袋" -> 30枚
+      const multiCount = s.match(/(\d+(?:\.\d+)?)\s*(枚|本|個|ロール|袋|パック|缶|箱|包)\s*[×xX*]\s*(\d+)/);
+      if (multiCount) {
+        const qty = Number(multiCount[1]) * Number(multiCount[3]);
+        if (qty > 0) return { qty, unit: multiCount[2] };
+      }
+
+      // 優先: 枚・本・個・ロール など ("45L・10枚" -> 10枚)
+      const countMatch = s.match(/(\d+(?:\.\d+)?)\s*(枚|本|個|ロール|袋|パック|缶|箱|包)/);
+      if (countMatch) {
+        const qty = Number(countMatch[1]);
+        if (qty > 0) return { qty, unit: countMatch[2] };
+      }
+
+      // 次点: 重量・容量
+      const measureMatch = s.match(/(\d+(?:\.\d+)?)\s*(kg|g|mL|ml|L|リットル)/i);
+      if (measureMatch) {
+        const qty = Number(measureMatch[1]);
+        let unit = measureMatch[2];
+        if (/^ml$/i.test(unit)) unit = "ml";
+        else if (/^l$/i.test(unit)) unit = "L";
+        else unit = unit.toLowerCase();
+        if (qty > 0) return { qty, unit };
+      }
+
+      return null;
+    }
+
+    function updateUnitPreview() {
+      const rawPrice = toHalfWidthDigits(document.getElementById("price").value).replace(/[,円\s]/g, "");
+      const price = Number(rawPrice);
+      const taxType = document.querySelector('input[name="taxType"]:checked')?.value || "税込";
+      const capacity = document.getElementById("capacity").value.trim();
+
+      if (!rawPrice || !Number.isFinite(price) || price <= 0) {
+        unitPreview.classList.remove("is-visible");
+        unitPreview.innerHTML = "";
+        return;
+      }
+
+      const taxIncluded = taxType === "税抜" ? Math.round(price * 1.1) : price;
+      const unitInfo = parseUnitFromCapacity(capacity);
+      const parts = [];
+
+      if (taxType === "税抜") {
+        parts.push("税込参考（10%目安）：<strong>" + taxIncluded.toLocaleString("ja-JP") + "円</strong>");
+      }
+
+      if (unitInfo) {
+        const perUnit = taxIncluded / unitInfo.qty;
+        const formatted = perUnit < 10 ? perUnit.toFixed(2) : perUnit.toFixed(1);
+        parts.push(
+          "1" + unitInfo.unit + "あたり参考：<strong>" + formatted + "円</strong>（" +
+          (taxType === "税抜" ? "税込換算" : "税込") + "）"
+        );
+      }
+
+      if (parts.length > 0) {
+        unitPreview.innerHTML = parts.join(" ／ ");
+        unitPreview.classList.add("is-visible");
+      } else {
+        unitPreview.classList.remove("is-visible");
+        unitPreview.innerHTML = "";
+      }
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add("is-visible");
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.classList.remove("is-visible");
+    }
+
+    function prefillFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const map = [
+        ["product", "productName", 120],
+        ["category", "category", 60],
+        ["store", "storeName", 120],
+        ["address", "address", 200],
+        ["jan", "janCode", 18],
+        ["capacity", "capacity", 80],
+        ["hours", "hours", 80]
+      ];
+      map.forEach(([paramKey, inputId, maxLen]) => {
+        const val = params.get(paramKey);
+        if (val) {
+          document.getElementById(inputId).value = val.trim().slice(0, maxLen);
+          if (paramKey === "hours") {
+            optionalDetails.open = true;
+          }
+        }
+      });
+    }
+
+    async function loadCategorySuggestions() {
+      try {
+        const res = await fetch("./prices.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        const categories = Array.from(new Set(
+          rows.map((r) => String(r && r.category || "").trim()).filter(Boolean)
+        )).sort((a, b) => a.localeCompare(b, "ja"));
+
+        const datalist = document.getElementById("categorySuggestions");
+        datalist.innerHTML = "";
+        categories.forEach((cat) => {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          datalist.appendChild(opt);
+        });
+      } catch (_) {
+        // file:// 閲覧時や未配置時でも入力フォーム自体は正常動作させる
+      }
+    }
+
+    function init() {
+      const today = getTodayJst();
+      checkedDateInput.value = today;
+      checkedDateInput.max = today;
+
+      if (!GAS_EXEC_URL.trim()) {
+        setupBanner.style.display = "block";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "初期設定待ち（GAS_EXEC_URL 未設定）";
+      }
+
+      prefillFromQuery();
+      loadCategorySuggestions();
+      updateUnitPreview();
+
+      memoInput.addEventListener("input", () => {
+        memoCount.textContent = String(memoInput.value.length);
+      });
+
+      ["price", "capacity"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateUnitPreview);
+      });
+      document.querySelectorAll('input[name="taxType"]').forEach((el) => {
+        el.addEventListener("change", updateUnitPreview);
+      });
+
+      addAnotherBtn.addEventListener("click", () => {
+        form.reset();
+        const d = getTodayJst();
+        checkedDateInput.value = d;
+        checkedDateInput.max = d;
+        memoCount.textContent = "0";
+        updateUnitPreview();
+        clearError();
+        successPanel.classList.remove("is-visible");
+        form.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+      clearError();
+
+      if (!GAS_EXEC_URL.trim()) {
+        showError("管理者設定（GAS_EXEC_URL）が未完了のため送信できません。");
+        return;
+      }
+
+      const productName = document.getElementById("productName").value.trim();
+      const category = document.getElementById("category").value.trim();
+      const storeName = document.getElementById("storeName").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const capacity = document.getElementById("capacity").value.trim();
+      const janRaw = toHalfWidthDigits(document.getElementById("janCode").value).replace(/[\s-]/g, "");
+      const priceStr = toHalfWidthDigits(document.getElementById("price").value).replace(/[,円\s]/g, "");
+      const priceNum = Number(priceStr);
+      const taxType = document.querySelector('input[name="taxType"]:checked')?.value || "";
+      const checkedDate = checkedDateInput.value.trim();
+      const memo = memoInput.value.trim();
+      const hours = document.getElementById("hours").value.trim();
+      const latStr = toHalfWidthNumber(document.getElementById("lat").value);
+      const lngStr = toHalfWidthNumber(document.getElementById("lng").value);
+      const website = document.getElementById("website").value;
+
+      if (!productName) {
+        showError("商品名を入力してください。");
+        document.getElementById("productName").focus();
+        return;
+      }
+      if (!storeName) {
+        showError("店舗名を入力してください。");
+        document.getElementById("storeName").focus();
+        return;
+      }
+      if (janRaw && !/^\d{8,13}$/.test(janRaw)) {
+        showError("JANコードは8〜13桁の半角数字で入力してください。");
+        document.getElementById("janCode").focus();
+        return;
+      }
+      if (!priceStr || !Number.isInteger(priceNum) || priceNum < 1 || priceNum > 1000000) {
+        showError("販売価格は1円〜1,000,000円の整数で入力してください。");
+        document.getElementById("price").focus();
+        return;
+      }
+      if (taxType !== "税込" && taxType !== "税抜") {
+        showError("税込・税抜の区分を選択してください。");
+        return;
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedDate)) {
+        showError("価格の確認日を選択してください。");
+        checkedDateInput.focus();
+        return;
+      }
+
+      const hasLat = latStr !== "";
+      const hasLng = lngStr !== "";
+      if (hasLat !== hasLng) {
+        optionalDetails.open = true;
+        showError("緯度と経度は両方入力するか、両方空欄にしてください。");
+        document.getElementById(hasLat ? "lng" : "lat").focus();
+        return;
+      }
+      if (hasLat && hasLng) {
+        const latNum = Number(latStr);
+        const lngNum = Number(lngStr);
+        if (!Number.isFinite(latNum) || latNum < -90 || latNum > 90) {
+          optionalDetails.open = true;
+          showError("緯度は -90 〜 90 の範囲で入力してください。");
+          document.getElementById("lat").focus();
+          return;
+        }
+        if (!Number.isFinite(lngNum) || lngNum < -180 || lngNum > 180) {
+          optionalDetails.open = true;
+          showError("経度は -180 〜 180 の範囲で入力してください。");
+          document.getElementById("lng").focus();
+          return;
+        }
+      }
+
+      const payload = {
+        productName,
+        category,
+        janCode: janRaw,
+        storeName,
+        address,
+        capacity,
+        price: priceNum,
+        taxType,
+        checkedDate,
+        memo,
+        hours,
+        lat: latStr,
+        lng: lngStr,
+        website
+      };
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中…";
+
+      try {
+        // GAS の CORS プリフライト回避のため text/plain で送信
+        const res = await fetch(GAS_EXEC_URL.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: JSON.stringify(payload)
+        });
+
+        let result = null;
+        try {
+          result = await res.json();
+        } catch (_) {
+          result = null;
+        }
+
+        if (!res.ok || !result || result.ok !== true) {
+          showError((result && result.message) || "送信結果を確認できませんでした。Apps Script のデプロイ設定（アクセスできるユーザー：全員）をご確認のうえ、時間をおいて再度お試しください。");
+          return;
+        }
+
+        form.style.display = "none";
+        successPanel.classList.add("is-visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (_) {
+        showError("通信エラーが発生しました。接続状態を確認のうえ再度お試しください。");
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送信する";
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
