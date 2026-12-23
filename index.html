@@ -495,7 +495,7 @@
       <div class="logo-area">
         <h1 class="logo-title">一番安いがわかるサイト</h1>
       </div>
-      <button type="button" class="btn-post-header" onclick="openModal()">＋ 価格を投稿</button>
+      <button type="button" class="btn-post-header" onclick="openModal()">＋商品・価格を追加</button>
     </div>
   </header>
 
@@ -573,4 +573,7 @@
         </div>
         <div class="form-group">
           <label for="postCategory">カテゴリー（必須）</label>
-          <input type="text" id="postCategory" list="categorySuggestions
+          <input type="text" id="postCategory" list="categorySuggestions" required placeholder="例：可燃ごみ袋 45L">
+          <datalist id="categorySuggestions"></datalist>
+        </div>
+        <div class="form-group">
